@@ -1,13 +1,16 @@
 import { cp, lstat, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { articles, sources, grades, photos, milestones, publicAssets, checkCatalog } from './catalog.mjs';
-import { columns, features, columnRoute, featureRoute, featureSources, validateFeatures, esc, badge, story, leadCard, columnStrip, topicLinks, columnPage, directory, featurePage, backlinks } from './features.mjs';
+import { articles, editions, sources, grades, photos, milestones, publicAssets, checkCatalog } from './catalog.mjs';
+import { columns, columnOf, eventList, features, columnRoute, featureRoute, featureSources, validateFeatures, esc, badge, story, leadCard, columnStrip, topicLinks, columnPage, directory, featurePage, backlinks } from './features.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.resolve(root, '_site');
 const origin = 'https://tjwild.hachile.org/';
 const lookup = new Map(articles.map(entry => [entry.slug, entry]));
+const latestEdition = editions[0];
+const editionByStory = new Map(editions.flatMap(edition => edition.entries.map(a => [a.slug, edition])));
+const editionLink = base => '<a class="text-link" href="'+base+latestEdition.route+'">新收录的 '+latestEdition.entries.length+' 则校园掌故 →</a>';
 const wild = articles.filter(entry => entry.kind === '野史');
 const byDate = (a,b) => b.year - a.year || a.title.localeCompare(b.title, 'zh-CN');
 const marked = active => active ? ' aria-current="page"' : '';
@@ -44,7 +47,7 @@ function home() {
   const timeline = milestones.map(([year,label,id])=>`<li><time>${year}</time><a href="${story('./',id)}">${label}</a></li>`).join('');
   const lead = features.find(f=>f.slug==='digging-sanhaowu');
   return shell({base:'./',route:'',title:'同济野史',description:'同济大学民间资料站。按主题阅读校园历史长文，查阅事件和可核对的史料。',active:'home',
-    main:`<div class="journal-mast"><div><p class="overline">TONGJI CAMPUS HISTORIES</p><h1>同济野史</h1></div><div class="journal-imprint">同济大学民间资料站<small>${columns.length} 个栏目 / ${features.length} 篇专题 / ${articles.length} 则条目</small></div></div>
+    main:`<div class="journal-mast"><div><p class="overline">TONGJI CAMPUS HISTORIES</p><h1>同济野史</h1></div><div class="journal-imprint">同济大学民间资料站<small>${columns.length} 个栏目 / ${features.length} 篇专题 / ${articles.length} 则条目</small>${editionLink('./')}</div></div>
 ${columnStrip('./')}
 <section class="journal-lead"><div><p class="essay-label">本期选读 / ${esc(columns.find(c=>c.id===lead.category).title)}</p><h2><a href="${featureRoute(lead)}">${esc(lead.title)}</a></h2><p class="lead-deck">${esc(lead.deck)}</p><a class="button" href="${featureRoute(lead)}">阅读长文 <b aria-hidden="true">↗</b></a></div><figure><a href="${featureRoute(lead)}">${img('./',image,true)}</a><figcaption><span>${esc(image.caption)}，${image.year} 年摄</span>${credit(image)}</figcaption></figure></section>
 ${topicLinks('./')}
@@ -62,22 +65,35 @@ function archive(onlyWild) {
   const longCards=onlyWild?'':features.map(f=>leadCard(base,f,true)).join('');
   const opts=Object.keys(grades).map(g=>'<option>'+g+'</option>').join('');
   return shell({base,route,title:onlyWild?'野史事件索引':'条目库',description:onlyWild?'同济校园轶事与校友讲述。':'按关键词和置信度检索同济校史与轶事。',active:'archive',
-    main:`<section class="index-head"><p class="overline">${onlyWild?'CAMPUS STORIES':'ARCHIVE INDEX'}</p><h1>${onlyWild?'野史事件索引':'条目库'}</h1><p>${onlyWild?'跟着校友、师生和在场记者，读校园里的另一种记忆。':'检索专题长文与单篇事件。关键词可匹配标题、年代和正文。'}</p><div class="archive-paths"><a href="../lore/">按栏目读长文 →</a> <a href="${onlyWild?'../archive/':'../wild/'}">${onlyWild?'查看全部条目':'仅看野史事件'} →</a></div></section>
+    main:`<section class="index-head"><p class="overline">${onlyWild?'CAMPUS STORIES':'ARCHIVE INDEX'}</p><h1>${onlyWild?'野史事件索引':'条目库'}</h1><p>${onlyWild?'跟着校友、师生和在场记者，读校园里的另一种记忆。':'检索专题长文与单篇事件。关键词可匹配标题、年代和正文。'}</p><div class="archive-paths">${editionLink(base)} <a href="../lore/">按栏目读长文 →</a> <a href="${onlyWild?'../archive/':'../wild/'}">${onlyWild?'查看全部条目':'仅看野史事件'} →</a></div></section>
 <form id="filters" class="filters" role="search"><label>检索条目<input id="query" name="q" type="search" placeholder="例如：大排、德累斯顿、1997" autocomplete="off"></label><label>置信度<select name="grade"><option value="">全部置信度</option>${opts}</select></label><button id="clear-filters" type="button" hidden>清除筛选</button></form><noscript><p>全部文章已列出，可用浏览器的页内查找检索标题。</p><style>.filters{display:none}</style></noscript>
 <div class="result-bar"><p id="result-count" aria-live="polite">共 ${items.length+(onlyWild?0:features.length)} 篇</p><span>${onlyWild?'按年代倒序':'专题在前，事件按年代倒序'}</span></div><section class="list" aria-label="条目列表">${longCards}${cards}</section><p id="empty" hidden>没有符合条件的条目。可缩短关键词，或清除筛选。</p>`});
+}
+
+function editionPage(edition) {
+  const base='../../';
+  const title=edition.entries.length+' 则校园掌故';
+  const sections=columns.map(column=>{
+    const items=edition.entries.filter(a=>columnOf.get(a.slug)===column).sort(byDate);
+    return `<section class="column-archive" id="${esc(column.id)}"><h2>${esc(column.title)} <small>（${items.length}）</small></h2>${eventList(base,items)}</section>`;
+  }).join('');
+  const links=columns.map(c=>'<a href="#'+esc(c.id)+'">'+esc(c.title)+'</a>').join(' ');
+  return shell({base,route:edition.route,title,active:'archive',description:edition.date+' 收录的同济校园掌故，按四个栏目阅读。',main:
+    `<header class="index-head"><p class="overline"><time datetime="${edition.date}">${edition.date}</time> 收录</p><h1>${esc(title)}</h1><nav aria-label="按栏目阅读" class="archive-paths">${links}</nav></header>${sections}`});
 }
 
 function articlePage(a) {
   const base='../../', route='stories/'+a.slug+'/';
   const ids=[...new Set(a.sections.flatMap(s=>s.sources))];
   const image=photos[a.slug];
+  const edition=editionByStory.get(a.slug);
   const sourceRefs=ids.map((id,i)=>{const s=sources[id];return `<li id="ref-${i+1}"><a href="${esc(s.url)}">${esc(s.title)} ↗</a><small>${esc(s.publisher)} / ${{en:'英文',de:'德文',zh:'中文'}[s.language]}</small></li>`;}).join('');
   const sections=a.sections.map((s,i)=>{
     const notes=s.sources.map(id=>{const n=ids.indexOf(id)+1;return '<a aria-label="来源 '+n+'" href="#ref-'+n+'">['+n+']</a>';}).join(' ');
     return `<section class="prose-section" id="part-${i+1}"><h2>${esc(s.heading)}</h2><p>${esc(s.text)} <sup>${notes}</sup></p></section>`;
   }).join('');
   const toc=a.sections.map((s,i)=>'<a href="#part-'+(i+1)+'">'+esc(s.heading)+'</a>').join('');
-  return shell({base,route,title:a.title,description:a.summary,main:`<div class="article-grid"><article><p class="crumb"><a href="../../">首页</a> / <a href="${base}${a.kind==='野史'?'wild/':'archive/'}">${a.kind==='野史'?'野史':'条目库'}</a></p><div class="meta">${esc(a.date)} <span>/</span> ${esc(a.place)} <span>/</span> ${badge(a.confidence)}</div><h1 class="story-title">${esc(a.title)}</h1><p class="standfirst">${esc(a.summary)}</p>${image?`<figure class="inline-photo">${img(base,image)}<figcaption><span>${esc(image.caption)}，${image.year}</span>${credit(image)}</figcaption></figure>`:''}${sections}<section class="evidence" id="evidence"><h2>这条记载有多可靠？</h2><p>${badge(a.confidence)} ${esc(a.evidence)}</p></section><section class="refs" id="sources"><h2>史料出处</h2><ol>${sourceRefs}</ol></section>${backlinks(base,a.slug)}<a class="text-link" href="../../wild/">浏览野史事件 →</a></article><aside><div class="toc"><p class="overline">本文目录</p>${toc}<a href="#evidence">置信度说明</a><a href="#sources">史料出处</a></div></aside></div>`});
+  return shell({base,route,title:a.title,description:a.summary,main:`<div class="article-grid"><article><p class="crumb"><a href="../../">首页</a> / <a href="${base}${a.kind==='野史'?'wild/':'archive/'}">${a.kind==='野史'?'野史':'条目库'}</a>${edition?' / <a href="'+base+edition.route+'">本辑目录</a>':''}</p><div class="meta">${esc(a.date)} <span>/</span> ${esc(a.place)} <span>/</span> ${badge(a.confidence)}</div><h1 class="story-title">${esc(a.title)}</h1><p class="standfirst">${esc(a.summary)}</p>${image?`<figure class="inline-photo">${img(base,image)}<figcaption><span>${esc(image.caption)}，${image.year}</span>${credit(image)}</figcaption></figure>`:''}${sections}<section class="evidence" id="evidence"><h2>这条记载有多可靠？</h2><p>${badge(a.confidence)} ${esc(a.evidence)}</p></section><section class="refs" id="sources"><h2>史料出处</h2><ol>${sourceRefs}</ol></section>${backlinks(base,a.slug)}<a class="text-link" href="../../wild/">浏览野史事件 →</a></article><aside><div class="toc"><p class="overline">本文目录</p>${toc}<a href="#evidence">置信度说明</a><a href="#sources">史料出处</a></div></aside></div>`});
 }
 
 function sourcePage() {
@@ -98,6 +114,7 @@ export async function build() {
   await mkdir(path.join(out,'assets'),{recursive:true});
   for (const file of publicAssets) await cp(path.join(root,'assets',file),path.join(out,'assets',file));
   const pages=new Map([['',home()],['archive/',archive(false)],['wild/',archive(true)],['sources/',sourcePage()]]);
+  for (const edition of editions) pages.set(edition.route,editionPage(edition));
   pages.set('lore/',shell({base:'../',route:'lore/',active:'lore',title:'专题野史',description:'按栏目阅读同济校园历史长文。',main:directory('../')}));
   for(const c of columns) pages.set(columnRoute(c),shell({base:'../../',route:columnRoute(c),active:'lore',title:c.title,description:c.description,main:columnPage('../../',c)}));
   for(const f of features) pages.set(featureRoute(f),shell({base:'../../../',route:featureRoute(f),active:'lore',title:f.title,description:f.deck,main:featurePage('../../../',f)}));

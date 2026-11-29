@@ -153,7 +153,9 @@
             "attribution": "同济档案馆与展览现场"
           }
         ],
-        "events": []
+        "events": [
+          "xiong-students-letter"
+        ]
       }
     ],
     "publication": "public",
@@ -1121,7 +1123,9 @@
         "events": [
           "lizhuang-lights",
           "lizhuang-sundial-thesis",
-          "guo-shengfa-pocket-notebook"
+          "guo-shengfa-pocket-notebook",
+          "steel-oral-pocket",
+          "lizhuang-borrowed-notes"
         ]
       },
       {
@@ -1182,7 +1186,8 @@
         "events": [
           "lizhuang-student-radio",
           "lizhuang-jiguang-football",
-          "wu-zhongbi-lost-auditorium"
+          "wu-zhongbi-lost-auditorium",
+          "tongle-return-cargo"
         ]
       }
     ],
@@ -1378,7 +1383,8 @@
         ],
         "events": [
           "tang-ying-stage-magic",
-          "wusong-school-song-rehearsal"
+          "wusong-school-song-rehearsal",
+          "calendar-may-eighteen"
         ]
       },
       {
@@ -1570,7 +1576,9 @@
         "events": [
           "yaqi-magazines",
           "north-cantonese-teahouse",
-          "tongji-cooks-suwon"
+          "tongji-cooks-suwon",
+          "half-ladle-window",
+          "students-at-canteen-stove"
         ]
       },
       {
@@ -1789,7 +1797,8 @@
         ],
         "events": [
           "bbs-anniversary",
-          "canteen-lost-property"
+          "canteen-lost-property",
+          "bbs-shirt-karaoke"
         ]
       },
       {
@@ -2012,7 +2021,8 @@
         ],
         "events": [
           "t-square-cello",
-          "zhu-fengbo-building-site"
+          "zhu-fengbo-building-site",
+          "qingqing-farewell-stage"
         ]
       },
       {
@@ -2225,7 +2235,8 @@
           }
         ],
         "events": [
-          "gear-team-nil-draw"
+          "gear-team-nil-draw",
+          "after-class-before-supper"
         ]
       },
       {
@@ -2612,7 +2623,8 @@
         "events": [
           "lizhuang-sundial-thesis",
           "wenyuan-entrance",
-          "porcelain-concrete-canoe"
+          "porcelain-concrete-canoe",
+          "linggu-by-foot"
         ]
       }
     ],

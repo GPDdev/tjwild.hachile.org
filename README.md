@@ -2,7 +2,9 @@
 
 <div align="center"><img alt="Pages 构建检查" src="https://github.com/GPDdev/tjwild.hachile.org/actions/workflows/pages.yml/badge.svg"> <img alt="Code MIT" src="https://img.shields.io/badge/code-MIT-green"> <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue"> <img alt="简体中文" src="https://img.shields.io/badge/language-简体中文-b4533e"></div>
 
-同济大学民间资料站。四个栏目收录 14 篇专题长文，另有 119 则事件条目，其中 113 则为校园野史。全站引用 173 份公开资料。[阅读专题野史](https://tjwild.hachile.org/lore/)
+同济大学民间资料站。四个栏目收录 14 篇专题长文，另有 219 则事件条目，其中 213 则为校园野史。全站引用 266 份公开资料。[阅读专题野史](https://tjwild.hachile.org/lore/)
+
+11 月 29 日新增 100 则，涵盖吴淞学生运动、李庄求学、校园生活和历届学代会提案。每篇按段列出来源，本辑共用到 99 份资料。[本辑目录](https://tjwild.hachile.org/editions/2026-11-29/)
 
 [本地运行](#本地运行) / [公开资料](#公开资料) / [补充与勘误](#补充与勘误) / [发布](#发布) / [授权](#授权)
 
@@ -21,7 +23,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory _site
 
 | 路径 | 内容 |
 | --- | --- |
-| `content/articles.json` | 已核准公开的条目、正文、分段来源及置信度说明 |
+| `content/articles.json`、`content/editions/YYYY-MM-DD.json` | 已核准公开的条目、正文、分段来源及置信度说明。按期收录的条目同时生成当期目录 |
 | `content/features.json` | 专题长文、阅读题材、各段注释和讲述者、章节关联事件与证据说明 |
 | `content/columns.json` | 栏目名称、简介及全部事件的栏目归属 |
 | `content/sources.json` | 来源名称、发布者、原文语言和链接 |
@@ -35,7 +37,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory _site
 
 专题按「迁校与旧址」「食住与通信」「社团与舞台」「课堂与街坊」编排。例如，通信篇把学生邮局、电话亭和限时小程序放在同一条线上。点击段末注号可核对原文，展开章节末尾的事件可查看旧条目及其置信度，事件页也能返回引用它的章节。[阅读通信专题](https://tjwild.hachile.org/lore/everyday/campus-message/)
 
-本辑新增六篇，分段标注具体讲述者或记录者、置信度与出处。可沿[校园传闻](https://tjwild.hachile.org/lore/#campus-lore)、[校政争议](https://tjwild.hachile.org/lore/#campus-governance)、[学生运动](https://tjwild.hachile.org/lore/#student-movements)三条路径选读。
+11 月 26 日收录的六篇专题，分段标注具体讲述者或记录者、置信度与出处。可沿[校园传闻](https://tjwild.hachile.org/lore/#campus-lore)、[校政争议](https://tjwild.hachile.org/lore/#campus-governance)、[学生运动](https://tjwild.hachile.org/lore/#student-movements)三条路径选读。
 
 ## 补充与勘误
 

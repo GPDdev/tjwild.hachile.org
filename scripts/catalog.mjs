@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const content = new URL('../content/', import.meta.url);
-export const articles = JSON.parse(readFileSync(new URL('articles.json', content), 'utf8'));
+export const editions = ['2026-11-29'].map(date => ({
+  date,
+  route: 'editions/' + date + '/',
+  entries: JSON.parse(readFileSync(new URL('editions/' + date + '.json', content), 'utf8'))
+}));
+const earlierArticles = JSON.parse(readFileSync(new URL('articles.json', content), 'utf8'));
+export const articles = [...earlierArticles, ...editions.flatMap(edition => edition.entries)];
 export const sources = JSON.parse(readFileSync(new URL('sources.json', content), 'utf8'));
 export const grades = {
   '正史': '档案、公告或同时期的公开记录可核对主体事实。',

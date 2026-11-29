@@ -3,7 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { features, columns, topics, featureRoute, columnRoute, featureSources, validateFeatures, esc } from './features.mjs';
-import { articles, sources, grades, publicAssets, checkCatalog } from './catalog.mjs';
+import { articles, editions, sources, grades, publicAssets, checkCatalog } from './catalog.mjs';
 
 validateFeatures();
 checkCatalog(features.flatMap(featureSources));
@@ -18,7 +18,7 @@ async function inventory(dir) {
   return files;
 }
 const longPages=['lore/',...columns.map(columnRoute),...features.map(featureRoute)].map(route=>route+'index.html');
-const expected=[...longPages,'index.html','archive/index.html','wild/index.html','sources/index.html','404.html','CNAME','.nojekyll','robots.txt','sitemap.xml',...publicAssets.map(n=>'assets/'+n),...articles.map(a=>'stories/'+a.slug+'/index.html')];
+const expected=[...longPages,...editions.map(e=>e.route+'index.html'),'index.html','archive/index.html','wild/index.html','sources/index.html','404.html','CNAME','.nojekyll','robots.txt','sitemap.xml',...publicAssets.map(n=>'assets/'+n),...articles.map(a=>'stories/'+a.slug+'/index.html')];
 assert.deepEqual((await inventory(output)).sort(),expected.sort(),'Unexpected files in the Pages artifact');
 const files=new Set(expected);
 const html=new Map();
@@ -45,6 +45,12 @@ for(const a of articles) {
   const refs=new Set(a.sections.flatMap(s=>s.sources));
   for(const id of refs) assert.ok(detail.includes(sources[id].url.replaceAll('&','&amp;')), id);
   assert.equal(html.get('wild/index.html').includes('href="../stories/'+a.slug+'/"'),a.kind==='野史');
+}
+for (const edition of editions) {
+  const page=html.get(edition.route+'index.html');
+  const listed=[...page.matchAll(/href="\.\.\/\.\.\/stories\/([a-z0-9-]+)\/"/g)].map(m=>m[1]);
+  assert.deepEqual(listed.sort(),edition.entries.map(a=>a.slug).sort(),'Edition list must contain exactly its own entries');
+  for (const entry of edition.entries) assert.ok(html.get('stories/'+entry.slug+'/index.html').includes('../../'+edition.route));
 }
 for(const feature of features) {
   const route = featureRoute(feature);
