@@ -2,8 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const content = new URL('../content/', import.meta.url);
-export const editions = ['2026-11-29'].map(date => ({
+export const editions = [
+  { date: '2026-12-11', features: ['exchange-notebooks','proposals-and-replies','hongkou-student-press','drafting-table'] },
+  { date: '2026-11-29', features: [] }
+].map(({ date, features }) => ({
   date,
+  features,
   route: 'editions/' + date + '/',
   entries: JSON.parse(readFileSync(new URL('editions/' + date + '.json', content), 'utf8'))
 }));
@@ -54,7 +58,7 @@ export function checkCatalog(featureSourceIds = []) {
     assert.ok(!ids.has(article.slug), 'Duplicate article ' + article.slug);
     ids.add(article.slug);
     assert.ok(['校史','野史'].includes(article.kind) && Object.hasOwn(grades, article.confidence));
-    assert.ok(Number.isInteger(article.year));
+    assert.ok(article.year === null || Number.isInteger(article.year));
     [article.date,article.place,article.title,article.summary,article.evidence].forEach(string);
     assert.ok(article.sections.length >= 2);
     for (const section of article.sections) {

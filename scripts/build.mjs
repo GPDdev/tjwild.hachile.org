@@ -12,7 +12,7 @@ const latestEdition = editions[0];
 const editionByStory = new Map(editions.flatMap(edition => edition.entries.map(a => [a.slug, edition])));
 const editionLink = base => '<a class="text-link" href="'+base+latestEdition.route+'">新收录的 '+latestEdition.entries.length+' 则校园掌故 →</a>';
 const wild = articles.filter(entry => entry.kind === '野史');
-const byDate = (a,b) => b.year - a.year || a.title.localeCompare(b.title, 'zh-CN');
+const byDate = (a,b) => (b.year ?? -Infinity) - (a.year ?? -Infinity) || a.title.localeCompare(b.title, 'zh-CN');
 const marked = active => active ? ' aria-current="page"' : '';
 const photoUrl = image => 'https://commons.wikimedia.org/wiki/'+encodeURI(image.page);
 
@@ -78,8 +78,12 @@ function editionPage(edition) {
     return `<section class="column-archive" id="${esc(column.id)}"><h2>${esc(column.title)} <small>（${items.length}）</small></h2>${eventList(base,items)}</section>`;
   }).join('');
   const links=columns.map(c=>'<a href="#'+esc(c.id)+'">'+esc(c.title)+'</a>').join(' ');
+  const essays=edition.features.map(slug=>features.find(f=>f.slug===slug));
+  const reading=essays.length ? '<section class="home-features"><div class="section-head"><h2>本辑专题长文</h2></div><div class="home-editions">'+essays.map(f=>leadCard(base,f)).join('')+'</div></section>' : '';
+  const others=editions.filter(e=>e!==edition).map(e=>'<a href="'+base+e.route+'">'+esc(e.date)+' 收录的 '+e.entries.length+' 则校园掌故 →</a>').join(' ');
+  const navigation=others ? '<nav class="archive-paths" aria-label="其他各辑">'+others+'</nav>' : '';
   return shell({base,route:edition.route,title,active:'archive',description:edition.date+' 收录的同济校园掌故，按四个栏目阅读。',main:
-    `<header class="index-head"><p class="overline"><time datetime="${edition.date}">${edition.date}</time> 收录</p><h1>${esc(title)}</h1><nav aria-label="按栏目阅读" class="archive-paths">${links}</nav></header>${sections}`});
+    `<header class="index-head"><p class="overline"><time datetime="${edition.date}">${edition.date}</time> 收录</p><h1>${esc(title)}</h1><nav aria-label="按栏目阅读" class="archive-paths">${links}</nav></header>${reading}${sections}${navigation}`});
 }
 
 function articlePage(a) {

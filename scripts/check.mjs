@@ -46,8 +46,14 @@ for(const a of articles) {
   for(const id of refs) assert.ok(detail.includes(sources[id].url.replaceAll('&','&amp;')), id);
   assert.equal(html.get('wild/index.html').includes('href="../stories/'+a.slug+'/"'),a.kind==='野史');
 }
+assert.equal(new Set(editions.map(e=>e.date)).size,editions.length);
 for (const edition of editions) {
   const page=html.get(edition.route+'index.html');
+  for (const slug of edition.features) {
+    const feature=features.find(f=>f.slug===slug);
+    assert.ok(feature && page.includes('href="../../'+featureRoute(feature)+'"'),'Missing essay '+slug);
+  }
+  for (const other of editions.filter(e=>e!==edition)) assert.ok(page.includes('href="../../'+other.route+'"'),'Missing edition '+other.date);
   const listed=[...page.matchAll(/href="\.\.\/\.\.\/stories\/([a-z0-9-]+)\/"/g)].map(m=>m[1]);
   assert.deepEqual(listed.sort(),edition.entries.map(a=>a.slug).sort(),'Edition list must contain exactly its own entries');
   for (const entry of edition.entries) assert.ok(html.get('stories/'+entry.slug+'/index.html').includes('../../'+edition.route));

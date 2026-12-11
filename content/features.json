@@ -1,5 +1,413 @@
 [
   {
+    "slug": "exchange-notebooks",
+    "publication": "public",
+    "category": "journeys",
+    "confidence": "当事人回忆",
+    "period": "2015—2026",
+    "title": "同样一封同济录取信，为什么有人去上七门课，有人一门也没上？",
+    "deck": "从柏林学生十月来沪的“暑校”写起，看看四平路双人间、嘉定长租酒店和几张变过的课表，怎样给来自欧洲的学生留下完全不同的同济。",
+    "evidence": "六份由中国、德国、奥地利高校网站及个人博客刊载的英、德文自述涉及不同院系、学期和交换项目。课程数、宿舍分配和学分按各自经历记录，不能据此推定全校通行办法。",
+    "sections": [
+      {
+        "id": "before-arrival",
+        "heading": "学期从哪里算起",
+        "paragraphs": [
+          {
+            "text": "Max Rohowsky第一次在同济念“暑校”，月份却是十月。2015年，他报名参加柏林工业大学和同济中德学院合办的短期项目。回德国以后，他才申请管理科学与工程双学位。后来在上海的一年课程和数月实习，都是第二次出发以后的事。若只从正式入学记录往后数，很难看出他为什么会选上海。",
+            "confidence": "当事人回忆",
+            "attribution": "柏林工业大学学生 Max Rohowsky 的英文回顾",
+            "sources": [
+              "ref-da136ae2ad"
+            ]
+          },
+          {
+            "text": "几年后的另一名德国学生，最难确定的是究竟哪一天可以出发。交换从2022年冬推到次年春，二月初接到确认时只距开课约两周。住处、机票和手续都还要办，作者到三月中旬才抵沪。两个人的回忆恰好保留了录取通知上写不出的一段时间。一个先来过再决定申请，一个有了交换名额却迟迟无法动身。",
+            "confidence": "当事人回忆",
+            "attribution": "慕尼黑工业大学刊出的2023年春季交换报告",
+            "sources": [
+              "ref-4b87b8e962"
+            ]
+          }
+        ],
+        "events": [
+          "dec-yi-ci-shi-yue-de-shu-xiao-ba-bo-lin",
+          "dec-deng-tong-ji-jiao-huan-hui-fu-cheng-hang-shi"
+        ]
+      },
+      {
+        "id": "the-room",
+        "heading": "隔着一条走廊，还是隔着二十分钟路",
+        "paragraphs": [
+          {
+            "text": "Andreas Nelde在2025年秋先住校外。住处离校约二十分钟，地图上看不算远，他仍把搬进宿舍记成生活开始好转的那个节点。室友是来自柏林的建筑学生，熟人有的只隔几扇门。原先要在手机上约好时间的事，如今沿走廊走几步就能决定。他甚至在报告里特地写下宿舍前池塘旁边的安静角落。",
+            "confidence": "当事人回忆",
+            "attribution": "因斯布鲁克大学交换生 Andreas Nelde",
+            "sources": [
+              "ref-7ab00cfdba"
+            ]
+          },
+          {
+            "text": "Leon Sandforth的同济则在嘉定。2024至2025年冬季学期，他与几名德国同学住在国寓酒店，长租住处与他的任务正好相配。他来完成本校计十五学分的研究项目，数月时间主要由课题安排。出发前九个月，他已经在同济相关院系网站上找联系渠道，一封封询问谁愿意指导。没有回应与被婉拒的邮件，都是后来终于得到课题的前情。",
+            "confidence": "当事人回忆",
+            "attribution": "中德学院刊载的 Leon Sandforth 德文报告",
+            "sources": [
+              "ref-547ddc08fd"
+            ]
+          }
+        ],
+        "events": [
+          "dec-cong-xiao-wai-ban-hui-su-she-hou-ta-de",
+          "dec-ta-lai-jia-ding-jiao-huan-yi-ge-xue-qi"
+        ]
+      },
+      {
+        "id": "the-timetable",
+        "heading": "几张不能叠起来的课表",
+        "paragraphs": [
+          {
+            "text": "在四平路读法学的海德堡学生，能把自己的七门课逐门写下。四门是英文法学课，另有选修和汉语。当学期英语授课的法律课程给她的改选余地很小。课堂报告之外还要写论文。她与来读双硕士的学生一起上课，半年后自己回德国，同一间教室里的同伴却还要在上海多读半年。",
+            "confidence": "当事人回忆",
+            "attribution": "海德堡大学法学交换生的德文报告",
+            "sources": [
+              "ref-0fc068ca35"
+            ]
+          },
+          {
+            "text": "建筑学生更容易从工作室认人。达姆施塔特的一份报告写到，第一个设计课里交到了中国朋友，第二学期换了一个由西班牙老师指导的小班，来自四国的学生得到逐个改图的机会。Nelde遇到的却是先前打听过的课多门没有开，只好和其他交换生一起重排。读这些课表，最该先问的是学什么、跟谁学、哪一学期。把它们拼成一位“典型交换生”的一天，会把几位讲述者亲历的转折全都抹掉。",
+            "confidence": "当事人回忆",
+            "attribution": "达姆施塔特工业大学建筑学生与因斯布鲁克大学交换生",
+            "sources": [
+              "ref-c27554b3c2",
+              "ref-7ab00cfdba"
+            ]
+          }
+        ],
+        "events": [
+          "dec-si-men-fa-lv-ke-shang-wan-hai-de-bao",
+          "dec-da-mu-shi-ta-te-jiao-huan-sheng-shang-le",
+          "dec-ti-qian-wen-hao-de-ke-mei-kai-jiao-huan"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "proposals-and-replies",
+    "publication": "public",
+    "category": "everyday",
+    "confidence": "正史",
+    "period": "2020—2025",
+    "title": "从一盏路灯到一把雨伞，学生提案到底办到了哪一步？",
+    "deck": "一份学代会工作报告往往装着两个年份。读嘉定惟新馆的路灯、南北楼门外的雨伞和晚间自习室，先要弄清楚哪一页是学生在提，哪一页是部门在答。",
+    "evidence": "所引报告为联合提案工作委员会的公开文本。学生意见和部门答复均有出处，实施范围只写到原文覆盖的楼栋、设施或制度。馆方通知另记其实际宣布的变动。",
+    "sections": [
+      {
+        "id": "two-cohorts",
+        "heading": "同一本报告里，有两届学生",
+        "paragraphs": [
+          {
+            "text": "翻开2022年的报告，前半部先交代上届197份提案怎样处理。读到后半部，统计对象已经换成这届新收到的152份，其中139份有效。若看见某项要求写在报告里就说当年已经落实，会读错这里的时态。惟新馆周边灯光、综合阅览楼换椅子都有部门答话。嘉定卫生所和电瓶车充电桩则出现在新意见里。",
+            "confidence": "正史",
+            "attribution": "第四十三次学代会提案工作报告",
+            "sources": [
+              "ref-9e67ed4724"
+            ]
+          },
+          {
+            "text": "几年后的报告仍用相似办法，把上届的办理进展交给本届代表审看。2025年的报告将上届137份分为已见成效、拟近期办理、进入长期规划已有进展、留作参考四种。仅在“已见成效”这一档列了45份。一个意见能被归档、一件事有了答复、学生每天都用得上某种设施，这中间可能隔着相当长的时间。",
+            "confidence": "正史",
+            "attribution": "第四十五、四十六次学代会的联合提案工作委员会",
+            "sources": [
+              "ref-ab5fc58883",
+              "ref-e8419d7ae0"
+            ]
+          }
+        ],
+        "events": [
+          "dec-wan-ke-san-chang-hou-wei-xin-guan-fu-jin",
+          "dec-jia-ding-na-xie-lou-li-mai-de-dao-wei"
+        ]
+      },
+      {
+        "id": "walking-home",
+        "heading": "一条夜路的问答，可以差一个地点",
+        "paragraphs": [
+          {
+            "text": "提问题的人走的是嘉定惟新馆附近的路，资产处回答的却是校园多处已有新增照明。这两句话都能准确抄进台账，却还不能回答学生从楼里出来最在意的那几步是否亮了。当问题的地理范围比答复小，就得保留这个缺口。日后若有一张夜拍对比照、一份点位清单，才有可能接上去。",
+            "confidence": "正史",
+            "attribution": "2022年报告转述代表意见及资产处回应",
+            "sources": [
+              "ref-9e67ed4724"
+            ]
+          },
+          {
+            "text": "彰武的代表从另一端说起。他们既嫌灯光暗，也觉得破损的路面需要修，两个问题写成一项校区治理建议。地名换了，路也换了，即使都能归入“校园照明”，也不能拿别处增加路灯的消息给这份意见销号。代表留下的价值恰在这里，后来人还知道当时有人具体走过哪一段路。",
+            "confidence": "正史",
+            "attribution": "2024年报告所列彰武校区代表提案",
+            "sources": [
+              "ref-ab5fc58883"
+            ]
+          }
+        ],
+        "events": [
+          "dec-wan-ke-san-chang-hou-wei-xin-guan-fu-jin",
+          "dec-zou-zhang-wu-de-ye-lu-xue-sheng-ba-jiao"
+        ]
+      },
+      {
+        "id": "a-room-and-a-seat",
+        "heading": "改了几点预约，和终于有座位，是两种记录",
+        "paragraphs": [
+          {
+            "text": "有时答案写得极其明确。2021年11月，图书馆把研习室每日开约时间调到18点，生效日也标了出来。次年嘉定九楼安排考研专座，学生十月一日先预约，十月八日才开始使用。两张薄薄的馆务通知比笼统说“改善学习空间”多给了几条实用线索，一个是开约钟点，一个是预约与入座之间相隔多久。",
+            "confidence": "正史",
+            "attribution": "图书馆2021年研习室公告、2022年嘉定九楼专座公告",
+            "sources": [
+              "ref-6ede482bdc",
+              "ref-3416c9a2bc"
+            ]
+          },
+          {
+            "text": "到2025年，仍有学生建议整治公共自习室占座，并要求把预约系统一起调整。这同以前的馆方公告可以同时成立。一套系统确实改过每日放号的时间，另一位学生却仍会在特定时间找不到桌子。若把馆、楼层和预约对象都省掉，看起来像前后两份文件在互相反驳，其实它们回答的是不同的问题。",
+            "confidence": "正史",
+            "attribution": "第四十六次学代会的校园治理建议",
+            "sources": [
+              "ref-e8419d7ae0"
+            ]
+          }
+        ],
+        "events": [
+          "dec-du-zhe-ti-chu-xu-qiu-hou-tu-shu-guan",
+          "dec-jia-ding-jiu-lou-kao-yan-zuo-wei-guo-qing",
+          "dec-xue-sheng-yi-bian-ti-yi-zhi-li-zhan-zuo"
+        ]
+      },
+      {
+        "id": "one-umbrella",
+        "heading": "把伞放下以前，先保留“建议”二字",
+        "paragraphs": [
+          {
+            "text": "南北楼的同学连一把雨伞的位置都写得很具体，希望在教室门外设置伞架。报告同页还列到校内公益伞的使用建议。自带湿伞无处放和忘带伞要去哪儿借，是雨天的两个麻烦。同样，嘉定馆公开征询卫生间改造意见，能查到问卷截至哪一天，却不能拿它顶替竣工通知。下一位想补这段校史的读者，真正值得留下的是当时那处门外的照片、第一天可用的公告，或一份写明地点的使用记录。",
+            "confidence": "正史",
+            "attribution": "第四十六次学代会提案报告、嘉定图书馆卫生间改造征询",
+            "sources": [
+              "ref-e8419d7ae0",
+              "ref-3c2adb972c"
+            ]
+          }
+        ],
+        "events": [
+          "dec-xia-yu-tian-dai-jin-lai-de-san-fang-na",
+          "dec-jia-ding-tu-shu-guan-gai-wei-sheng-jian-qian"
+        ]
+      }
+    ],
+    "topics": [
+      "校政争议"
+    ]
+  },
+  {
+    "slug": "hongkou-student-press",
+    "publication": "public",
+    "category": "societies",
+    "confidence": "较可信",
+    "period": "1946—1949",
+    "title": "甜爱路宿舍里的书，怎样走上了上海街头？",
+    "deck": "跟着中文系学生张香还走出虹口宿舍，沿路会经过书店、报纸上的抗议宣言和一群等同学回来的学生。学生运动的材料里，也藏着课余找书、投稿、替人送书稿的日子。",
+    "evidence": "张香还和董鉴泓讲述自己做过的事。《申报》是同时代的报道转录，交大校史与同济校报回顾提供另两条线索。互相转载的回忆按同一位讲述者处理。",
+    "sections": [
+      {
+        "id": "at-the-bookshelf",
+        "heading": "宿舍隔壁有书，为什么还往校外走",
+        "paragraphs": [
+          {
+            "text": "抗战结束后，张香还到上海虹口读中文系。他住的宿舍靠甜爱路，房内挤着上下铺，隔壁就是中文系图书馆。照理说，想看书把门一推就好。偏偏他记得许多书仍用绳子捆着，旁边放几份报纸，自己和同学倒更常到内山书店旧址上的自由出版社转悠。校园围墙圈住了宿舍和教室，不一定圈得住学生真正看书的地方。",
+            "confidence": "当事人回忆",
+            "attribution": "1946年入学的中文系学生张香还",
+            "sources": [
+              "ref-2e18494324"
+            ]
+          },
+          {
+            "text": "一次，他和哲学系同学替王造时送书稿，请郭沫若作序。到了人家家里，看见于立群正忙着照顾孩子，两人只好把书稿留下。离开不久他们在街上遇见郭沫若本人，却没来得及说句话。宏大的文学交往在这位学生记忆里，是两个人站在人行道上迟疑了一下。这种未能交谈的小事，往往只有跑过这一趟的人会写下来。",
+            "confidence": "当事人回忆",
+            "attribution": "张香还回忆自己和哲学系同学的一次送稿",
+            "sources": [
+              "ref-2e18494324"
+            ]
+          }
+        ],
+        "events": [
+          "dec-zhong-wen-xi-su-she-ge-bi-ming-ming-you"
+        ]
+      },
+      {
+        "id": "names-on-paper",
+        "heading": "几种学生报，几种能说话的位置",
+        "paragraphs": [
+          {
+            "text": "同年夏天读《申报》的上海人，可以从一篇校况介绍里看到学生们自己办了哪些纸面读物。专记校闻的是《自治一周》，《新同济半月刊》兼登文艺，工学院有文学刊物，法学院有专门发表法学文章的去处。这份同时代目录所列的是分工。一期到底印多少份、哪个宿舍爱看哪一种，报纸没有调查。读者不必把这些刊物都看作同一个学生组织的声音。",
+            "confidence": "较可信",
+            "attribution": "1947年7月28日《申报》的同济校况报道",
+            "sources": [
+              "ref-4b95c4b9bf"
+            ]
+          },
+          {
+            "text": "反过来看一张在校外刊出的纸，名字就比刊物类别更要紧。南京路劝工大楼事件发生后，文艺青年发起抗议宣言。张香还在自己的回忆里认出两位同学的署名，又加上一句自己也签了。他留给我们的不是所有中文系学生的政治意见，而是三位确有同校关系的人，曾在这个具体时候作出同样选择。",
+            "confidence": "当事人回忆",
+            "attribution": "张香还署名回忆中的1947年2月",
+            "sources": [
+              "ref-2e18494324"
+            ]
+          }
+        ],
+        "events": [
+          "dec-kan-xiao-wen-fan-zi-zhi-yi-zhou-xiang-du",
+          "dec-quan-gong-da-lou-xiao-xi-chuan-dao-tong-ji"
+        ]
+      },
+      {
+        "id": "outside-the-gate",
+        "heading": "同一次上街，谁在队伍里，谁在等",
+        "paragraphs": [
+          {
+            "text": "同济另一名学生董鉴泓记的是走路。北平沈崇事件引发各地抗议，他从四平路走到外滩和南京路，队伍又向淮海路走去。多年后记者问起动机，董鉴泓说自己当时主要出于民族感情。比起后来替整支队伍概括口号，这一段口述明确了有谁在队伍里、这个人为什么愿意跟着走。",
+            "confidence": "当事人回忆",
+            "attribution": "董鉴泓接受采访时描述自己的游行路线",
+            "sources": [
+              "ref-a36b996353"
+            ]
+          },
+          {
+            "text": "约一年后又有一次外滩集会。四位代表进英国总领事馆递交抗议书，同济的何长城也在其中。等在外面的人不知里面怎样，有人传说代表已被扣留。复旦参与者记得四个人后来都走了出来。两次上街、好几种传闻，都发生在同一座城市，却不能因有共同的地名就拼成同一天。",
+            "confidence": "当事人回忆",
+            "attribution": "复旦参与者对1948年1月外滩集会的回忆",
+            "sources": [
+              "ref-d36d45d752"
+            ]
+          },
+          {
+            "text": "还有一些学生留下的记忆，是在另一所学校的礼堂里等。1948年一月同济学潮中，前来声援的交大学生被留在台阶上，自己的同学连夜商议如何探听消息。次年《同济人》复刊时，发起者是学生自治会。再往后，教授、职员与工友也参与办报。给后来读者留下纸面的人换了，纸上会出现谁、会写下哪一处校园里的夜晚，也跟着变了。",
+            "confidence": "较可信",
+            "attribution": "上海交大对声援同济学生经历的回顾、同济校报报史",
+            "sources": [
+              "ref-5a135752d1",
+              "ref-114ad73301"
+            ]
+          }
+        ],
+        "events": [
+          "dec-dong-jian-hong-ji-de-na-ci-xue-sheng-you",
+          "dec-si-ming-xue-sheng-dai-biao-jin-qu-di-kang",
+          "dec-lai-tong-ji-sheng-yuan-de-jiao-da-xue-sheng"
+        ]
+      }
+    ],
+    "topics": [
+      "学生运动"
+    ]
+  },
+  {
+    "slug": "drafting-table",
+    "publication": "public",
+    "category": "workshop",
+    "confidence": "较可信",
+    "period": "1930年代—1960年代",
+    "title": "手画的路网要能造起来，从吴淞的三脚架到同济毕业设计",
+    "deck": "学生做的图怎样才算交得出去？相册拍下1935年测量课的一刻，实习生讲帐篷里要交的手簿，后来参加校舍设计的师生则等着三处工地一起开工。",
+    "evidence": "照片证明可见的现场。校友回忆从使用者角度补充制图、检查和交稿的过程。师生分工与工程进度按各自记录标注。",
+    "sections": [
+      {
+        "id": "under-the-umbrella",
+        "heading": "先从镜头拍得到的东西说起",
+        "paragraphs": [
+          {
+            "text": "三脚架打开，仪器架在上面，两名学生凑近它，头顶只露出一段伞的边缘。金石声没有把这一张拍成全班的合影。馆方的题签让人知道这是1935年的测量课，画面却没有告诉后来人测的是哪块地，哪一个学生负责读数，哪一个等着落笔。摄影能把当时工具和人的位置留住，到怎样学会使用这件工具，就该另找一个操作者来讲。",
+            "confidence": "正史",
+            "attribution": "同济校史馆所藏金石声1935年测量课照片",
+            "sources": [
+              "ref-b4d3cf6095"
+            ]
+          },
+          {
+            "text": "迁到昆明后，读大三的高时浏跟叶雪安学测量。他特别念得出一种仪器的全名，因为自己最有把握的就是用它做立体坐标测图。在他的讲述里，老师没止于在黑板上推公式，还走到学生身边，让他们从做错的地方改回来。两份材料一张是吴淞、一份是昆明，讲的也不是同一台机器。合起来却足以说明，测量课为什么不能只留下课本。",
+            "confidence": "当事人回忆",
+            "attribution": "高时浏回忆随叶雪安学习摄影测量",
+            "sources": [
+              "ref-0cfa80bf42"
+            ]
+          }
+        ],
+        "events": [
+          "dec-san-jiao-jia-shang-de-yi-qi-pang-liang-ming",
+          "dec-ye-lao-fu-zi-zhe-ge-cheng-hu-shi-xue"
+        ]
+      },
+      {
+        "id": "before-dark",
+        "heading": "测了一天，交簿却不能等到明天",
+        "paragraphs": [
+          {
+            "text": "几年以后，测量进入另一种作息。高时浏白天在山坡和林地里工作，傍晚回营地吃饭，接着整理手簿。对学生来说，交晚一天也许只影响批改。对这支测量队来说，下道工序正在等当天的成果。他记得手簿要当晚送交，好让现场人员接着安排。这是一种很实在的检验，一页纸离开写它的人之后，下一班人拿不拿得去用。",
+            "confidence": "当事人回忆",
+            "attribution": "高时浏关于1944至1945年云南线路测量的回忆",
+            "sources": [
+              "ref-dd4c212569"
+            ]
+          }
+        ],
+        "events": [
+          "dec-gao-shi-liu-bai-tian-zai-shan-po-ce-liang"
+        ]
+      },
+      {
+        "id": "classroom-commission",
+        "heading": "图纸怎么从毕业班走到三座建筑",
+        "paragraphs": [
+          {
+            "text": "1953年春，同济基建设计处成立。第一设计室里既有教师，也有建筑专业毕业生和十多名治淮班同学。带结构设计的老师，过去给这些学生讲过结构力学。这一学期摆在大家面前的是文远楼、理化馆和上海师范学院大礼堂三处真实任务。几份作业要在同一个学期交，区别在于图纸以外还有待建的楼，墙究竟落在哪里、房间如何使用都有人要问。",
+            "confidence": "当事人回忆",
+            "attribution": "1953年第一设计室结构负责人所写的回忆",
+            "sources": [
+              "ref-adb378e1d3"
+            ]
+          },
+          {
+            "text": "理化馆有一张施工照片，墙上已有成排的窗，旁边尚是大片裸土。把照片与设计者回忆放到一起，重要的是它们各自留住了哪个阶段。照片证明楼确实造到了镜头里的样子，无法用来识别哪扇窗由哪位学生设计。回忆能讲清教师和学生原先怎样分工，并没有给每张图纸签名。两者接得上，又各有一段够不到的地方。",
+            "confidence": "正史",
+            "attribution": "同济校史馆1953年理化馆施工照片",
+            "sources": [
+              "ref-65b0beaeac"
+            ]
+          }
+        ],
+        "events": [
+          "dec-zhi-huai-ban-de-shi-duo-ge-bi-ye-sheng",
+          "dec-li-hua-guan-shang-zai-shi-gong-de-na-yi"
+        ]
+      },
+      {
+        "id": "the-drawing",
+        "heading": "能从小比例尺图上找回真实的尺寸吗",
+        "paragraphs": [
+          {
+            "text": "徐循初在路网上随手画了几个立体交叉口，金经昌让他先换到一比两千，逐处算过纵坡、高程与弯道半径，再缩到一比五千的总图。地块小小的一笔看似留了路，放大了才知道到底够不够。徐还记得老师在实习车上和学生坐在一起，沿路看车站怎样与城市道路相接。学会把几条墨线读成一座人真的要经过的车站，发生在图板前，也发生在去实习的火车上。",
+            "confidence": "当事人回忆",
+            "attribution": "徐循初对金经昌指导毕业设计和沿途实习的回忆",
+            "sources": [
+              "ref-bdc684195a"
+            ]
+          }
+        ],
+        "events": [
+          "dec-tu-zhi-shang-tu-shou-hua-le-ji-ge-li",
+          "dec-shi-xi-ke-hai-mei-dao-zhan-jin-jing-chang"
+        ]
+      }
+    ]
+  },
+  {
     "slug": "january-assembly",
     "category": "societies",
     "title": "1948年，礼堂里的学生为什么要保住自治会？",
@@ -41,7 +449,9 @@
             "attribution": "董鉴泓回忆与杨浦地方志"
           }
         ],
-        "events": []
+        "events": [
+          "dec-yi-zhang-pang-ting-sheng-shen-fen-bei-hou-you"
+        ]
       },
       {
         "id": "election",
@@ -154,7 +564,8 @@
           }
         ],
         "events": [
-          "xiong-students-letter"
+          "xiong-students-letter",
+          "dec-lai-tong-ji-sheng-yuan-de-jiao-da-xue-sheng"
         ]
       }
     ],
@@ -737,7 +1148,9 @@
             "attribution": "同一报道里的乘客与校方回应"
           }
         ],
-        "events": []
+        "events": [
+          "dec-jiao-shi-ban-che-hai-you-kong-wei-shi-xue"
+        ]
       },
       {
         "id": "different-destinations",
@@ -771,7 +1184,9 @@
             "attribution": "三张不同年代的线路记录"
           }
         ],
-        "events": []
+        "events": [
+          "dec-qi-wei-lao-shi-ge-kai-yi-liang-che-ba"
+        ]
       }
     ],
     "publication": "public",
@@ -811,7 +1226,9 @@
             "attribution": "两篇校内记录的时间与地点"
           }
         ],
-        "events": []
+        "events": [
+          "dec-li-tui-xiu-hai-you-liang-zhou-hua-xue-jiao"
+        ]
       },
       {
         "id": "the-photograph",
@@ -1187,7 +1604,8 @@
           "lizhuang-student-radio",
           "lizhuang-jiguang-football",
           "wu-zhongbi-lost-auditorium",
-          "tongle-return-cargo"
+          "tongle-return-cargo",
+          "dec-tong-ji-jiu-jing-you-duo-shao-xue-sheng-cong"
         ]
       }
     ],
@@ -1322,7 +1740,9 @@
         "events": [
           "wusong-blue-overalls",
           "jiangwan-student-masonry",
-          "gear-team-nil-draw"
+          "gear-team-nil-draw",
+          "dec-san-jiao-jia-shang-de-yi-qi-pang-liang-ming",
+          "dec-shu-jia-bi-he-tou-gu-mo-xing-tong-kuang"
         ]
       },
       {
@@ -1447,7 +1867,9 @@
         "events": [
           "rehbein-wusong-photos",
           "wusong-station-road",
-          "wu-zhongbi-lost-auditorium"
+          "wu-zhongbi-lost-auditorium",
+          "dec-liu-de-yi-qian-li-guo-hao-ceng-zai-wu",
+          "dec-cong-gao-chu-wang-xia-pai-jin-shi-sheng-ba"
         ]
       }
     ],
@@ -1738,7 +2160,9 @@
         ],
         "events": [
           "student-post-office",
-          "tongjiren-stencil-paper"
+          "tongjiren-stencil-paper",
+          "dec-tong-ji-ren-huan-cheng-qian-yin-shi-ling-ban",
+          "dec-kan-xiao-wen-fan-zi-zhi-yi-zhou-xiang-du"
         ]
       },
       {
@@ -1767,7 +2191,8 @@
         ],
         "events": [
           "long-distance-calls",
-          "red-enamel-bowls"
+          "red-enamel-bowls",
+          "dec-xin-sheng-ban-shou-ji-ka-yao-qu-qiu-chang"
         ]
       },
       {
@@ -2145,7 +2570,9 @@
         "id": "old-and-new-programs",
         "heading": "笛子可以学人斗嘴，二胡也能接最后一曲",
         "events": [
-          "two-flutes-argue"
+          "two-flutes-argue",
+          "dec-kun-ju-tuan-chang-wan-zhe-zi-xi-you-ba",
+          "dec-su-she-xi-yan-hui-su-she-hai-shi-you"
         ],
         "paragraphs": [
           {
@@ -2350,7 +2777,8 @@
           }
         ],
         "events": [
-          "penalties-no-open-goals"
+          "penalties-no-open-goals",
+          "dec-di-yi-ci-pan-yan-can-sai-de-tong-ji"
         ]
       },
       {
@@ -2386,7 +2814,8 @@
         "id": "classroom-crew",
         "heading": "一条同舟河，也给刚学划船的班级留了赛道",
         "events": [
-          "racing-past-the-red-boat-fair"
+          "racing-past-the-red-boat-fair",
+          "dec-mi-ni-ao-yun-hui-hai-you-liu-dong-chou"
         ],
         "paragraphs": [
           {
@@ -2509,7 +2938,9 @@
         ],
         "events": [
           "dresden-test-benches",
-          "jiangwan-student-masonry"
+          "jiangwan-student-masonry",
+          "dec-hua-xue-xi-qing-tong-xue-lai-jiao-ruan-jian",
+          "dec-tong-ji-he-si-tan-fu-xue-sheng-dai-qu"
         ]
       },
       {
@@ -2538,7 +2969,9 @@
         ],
         "events": [
           "sleep-in-paper-houses",
-          "jiangwan-student-masonry"
+          "jiangwan-student-masonry",
+          "dec-liu-wei-deng-di-da-yi-xue-sheng-lai-tong",
+          "dec-jian-zao-jie-huan-le-yi-ge-wei-tuo-ren"
         ]
       },
       {
@@ -2722,7 +3155,8 @@
           }
         ],
         "events": [
-          "five-floors-red-stairs"
+          "five-floors-red-stairs",
+          "dec-shi-wu-ming-gui-jiao-zhi-yuan-zhe-dai-zhe"
         ]
       },
       {
@@ -2779,7 +3213,8 @@
           }
         ],
         "events": [
-          "xinhua-road-donation-shop"
+          "xinhua-road-donation-shop",
+          "dec-chai-wan-kuai-di-xian-hua-diao-shou-jian-xin"
         ]
       },
       {

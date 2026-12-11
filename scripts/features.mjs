@@ -95,7 +95,7 @@ export function eventList(base, items) {
 }
 export function columnPage(base,c){
   const list=features.filter(f=>f.category===c.id);
-  const items=c.events.map(id=>notes.get(id)).sort((a,b)=>a.year-b.year || a.title.localeCompare(b.title,'zh-CN'));
+  const items=c.events.map(id=>notes.get(id)).sort((a,b)=>(a.year ?? Infinity)-(b.year ?? Infinity) || a.title.localeCompare(b.title,'zh-CN'));
   return '<p class="journal-crumb">'+link(base+'lore/','专题野史')+' / '+esc(c.title)+'</p><header class="journal-heading"><h1>'+esc(c.title)+'</h1><p>'+esc(c.description)+'</p></header><div class="column-essays">'+list.map(f=>leadCard(base,f)).join('')+'</div><section class="column-archive" id="events"><h2>本栏事件条目</h2>'+eventList(base,items)+'</section>';
 }
 export function backlinks(base,id){

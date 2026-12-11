@@ -2,7 +2,9 @@
 
 <div align="center"><img alt="Pages 构建检查" src="https://github.com/GPDdev/tjwild.hachile.org/actions/workflows/pages.yml/badge.svg"> <img alt="Code MIT" src="https://img.shields.io/badge/code-MIT-green"> <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue"> <img alt="简体中文" src="https://img.shields.io/badge/language-简体中文-b4533e"></div>
 
-同济大学民间资料站。四个栏目收录 14 篇专题长文，另有 219 则事件条目，其中 213 则为校园野史。全站引用 266 份公开资料。[阅读专题野史](https://tjwild.hachile.org/lore/)
+同济大学民间资料站。四个栏目收录 18 篇专题长文，另有 519 则事件条目，其中 513 则为校园野史。全站引用 524 份公开资料。[阅读专题野史](https://tjwild.hachile.org/lore/)
+
+12 月 11 日新增 300 则校园掌故，逐段引用 282 份中、英、德文资料。四篇专题分别跟读交换生的课表、学生提案与答复、甜爱路宿舍传出的学生刊物，以及测量学生从架仪器到交图的经历。[本辑目录与四篇专题](https://tjwild.hachile.org/editions/2026-12-11/)
 
 11 月 29 日新增 100 则，涵盖吴淞学生运动、李庄求学、校园生活和历届学代会提案。每篇按段列出来源，本辑共用到 99 份资料。[本辑目录](https://tjwild.hachile.org/editions/2026-11-29/)
 
