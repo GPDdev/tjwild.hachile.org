@@ -2,7 +2,9 @@
 
 <div align="center"><img alt="Pages 构建检查" src="https://github.com/GPDdev/tjwild.hachile.org/actions/workflows/pages.yml/badge.svg"> <img alt="Code MIT" src="https://img.shields.io/badge/code-MIT-green"> <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue"> <img alt="简体中文" src="https://img.shields.io/badge/language-简体中文-b4533e"></div>
 
-同济大学民间资料站。四个栏目收录 18 篇专题长文，另有 519 则事件条目，其中 513 则为校园野史。全站引用 524 份公开资料。[阅读专题野史](https://tjwild.hachile.org/lore/)
+同济大学民间资料站。八个栏目收录 26 篇专题长文，另有 551 则事件条目，其中 545 则为校园野史。全站引用 564 份公开资料。[阅读专题野史](https://tjwild.hachile.org/lore/)
+
+12 月 12 日新设「校刊与广播」「校务与学生参与」「学运现场」「赛道与车队」四栏。32 则掌故和 8 篇专题引用 42 份资料，包括学生编辑的报纸、1947 年的连续报道、学生车队手记和德国赛会成绩原表。专题逐段标明讲述者、出处和置信度。[本辑目录与八篇专题](https://tjwild.hachile.org/editions/2026-12-12/)
 
 12 月 11 日新增 300 则校园掌故，逐段引用 282 份中、英、德文资料。四篇专题分别跟读交换生的课表、学生提案与答复、甜爱路宿舍传出的学生刊物，以及测量学生从架仪器到交图的经历。[本辑目录与四篇专题](https://tjwild.hachile.org/editions/2026-12-11/)
 
@@ -37,7 +39,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory _site
 
 正文有两套独立标注。校史、野史描述内容类型；正史、较可信、当事人回忆、有争议说明材料能支持到哪一步。条目使用稳定地址，例如 [李庄电报考证](https://tjwild.hachile.org/stories/sixteen-character-telegram/)。
 
-专题按「迁校与旧址」「食住与通信」「社团与舞台」「课堂与街坊」编排。例如，通信篇把学生邮局、电话亭和限时小程序放在同一条线上。点击段末注号可核对原文，展开章节末尾的事件可查看旧条目及其置信度，事件页也能返回引用它的章节。[阅读通信专题](https://tjwild.hachile.org/lore/everyday/campus-message/)
+原有四栏为「迁校与旧址」「食住与通信」「社团与舞台」「课堂与街坊」。通信篇把学生邮局、电话亭和限时小程序放在同一条线上。新设的「校刊与广播」则从一张点播唱片追到学生广播员的换班。点击段末注号可核对原文，展开章节末尾可阅读相关事件，事件页也能返回引用它的章节。[阅读通信专题](https://tjwild.hachile.org/lore/everyday/campus-message/) / [阅读广播站专题](https://tjwild.hachile.org/lore/campus-press/record-library/)
 
 11 月 26 日收录的六篇专题，分段标注具体讲述者或记录者、置信度与出处。可沿[校园传闻](https://tjwild.hachile.org/lore/#campus-lore)、[校政争议](https://tjwild.hachile.org/lore/#campus-governance)、[学生运动](https://tjwild.hachile.org/lore/#student-movements)三条路径选读。
 

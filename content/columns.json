@@ -545,5 +545,65 @@
       "dec-shu-zi-wei-qi-she-bei-he-tian-xian-fang",
       "dec-xiao-nei-chuang-ye-sai-na-jin-jiang-yi-hou"
     ]
+  },
+  {
+    "id": "campus-press",
+    "title": "校刊与广播",
+    "description": "翻开学生自己编的报纸，听广播台老站友讲一张唱片怎样从同学家里送进播音室。",
+    "events": [
+      "student-paper-interviews",
+      "weekly-on-the-phone",
+      "paper-desks-recruit",
+      "welcome-issue-diver",
+      "microphone-after-welcome",
+      "borrowed-records",
+      "broadcast-alumni-stage",
+      "hundred-voices-call"
+    ]
+  },
+  {
+    "id": "campus-affairs",
+    "title": "校务与学生参与",
+    "description": "跟着学生填评教表、提早餐建议、进后厨，看一项校园意见怎样提出，又由谁答复。",
+    "events": [
+      "scores-after-evaluation",
+      "change-a-course-review",
+      "students-nominate-advisers",
+      "tongwen-roundtable",
+      "sanhaowu-tasting-notebook",
+      "jiading-breakfast-floors",
+      "siping-logistics-table",
+      "kitchen-open-day"
+    ]
+  },
+  {
+    "id": "student-action",
+    "title": "学运现场",
+    "description": "沿学生留下的文书、参与者回忆和同时期报纸，逐日查找一场学生运动里的会址、路线与不同说法。",
+    "events": [
+      "number-seven-at-the-gate",
+      "three-affiliated-schools",
+      "students-answer-open-letter",
+      "conditional-return-to-class",
+      "three-days-in-may",
+      "bowls-on-sichuan-road",
+      "meeting-and-telegram",
+      "released-and-detained"
+    ]
+  },
+  {
+    "id": "student-garage",
+    "title": "赛道与车队",
+    "description": "读同济学生车手与队长的手记，对照中外赛会成绩表，看校园里造的车怎样出发、得分与完赛。",
+    "events": [
+      "hockenheim-stopwatch",
+      "tr19-on-shoulders",
+      "driver-on-scrutineering-duty",
+      "three-cars-in-jiading",
+      "four-people-in-lausitz",
+      "z161-two-scorecards",
+      "zeal-qualifying-online",
+      "qatar-attempt-five"
+    ]
   }
 ]

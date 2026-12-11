@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const content = new URL('../content/', import.meta.url);
 export const editions = [
+  { date: '2026-12-12', features: ['who-writes-the-student-paper','record-library','course-reviews','breakfast-and-the-back-kitchen','seven-bus-april','may-in-two-cities','speed-and-points','mileage-and-a-finish'] },
   { date: '2026-12-11', features: ['exchange-notebooks','proposals-and-replies','hongkou-student-press','drafting-table'] },
   { date: '2026-11-29', features: [] }
 ].map(({ date, features }) => ({

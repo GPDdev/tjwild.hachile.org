@@ -49,6 +49,12 @@ for(const a of articles) {
 assert.equal(new Set(editions.map(e=>e.date)).size,editions.length);
 for (const edition of editions) {
   const page=html.get(edition.route+'index.html');
+  const editionSlugs=new Set(edition.entries.map(a=>a.slug));
+  for (const column of columns) {
+    const present=column.events.some(slug=>editionSlugs.has(slug));
+    assert.equal(page.includes('href="#'+column.id+'"'),present,'Edition navigation '+edition.date+' '+column.id);
+    assert.equal(page.includes('id="'+column.id+'"'),present,'Edition section '+edition.date+' '+column.id);
+  }
   for (const slug of edition.features) {
     const feature=features.find(f=>f.slug===slug);
     assert.ok(feature && page.includes('href="../../'+featureRoute(feature)+'"'),'Missing essay '+slug);

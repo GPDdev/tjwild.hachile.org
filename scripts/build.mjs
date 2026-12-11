@@ -10,7 +10,8 @@ const origin = 'https://tjwild.hachile.org/';
 const lookup = new Map(articles.map(entry => [entry.slug, entry]));
 const latestEdition = editions[0];
 const editionByStory = new Map(editions.flatMap(edition => edition.entries.map(a => [a.slug, edition])));
-const editionLink = base => '<a class="text-link" href="'+base+latestEdition.route+'">新收录的 '+latestEdition.entries.length+' 则校园掌故 →</a>';
+const latestReading = latestEdition.entries.length+' 则掌故'+(latestEdition.features.length?'与 '+latestEdition.features.length+' 篇专题':'');
+const editionLink = base => '<a class="text-link" href="'+base+latestEdition.route+'">本辑 '+latestReading+' →</a>';
 const wild = articles.filter(entry => entry.kind === '野史');
 const byDate = (a,b) => (b.year ?? -Infinity) - (a.year ?? -Infinity) || a.title.localeCompare(b.title, 'zh-CN');
 const marked = active => active ? ' aria-current="page"' : '';
@@ -49,7 +50,7 @@ function home() {
   return shell({base:'./',route:'',title:'同济野史',description:'同济大学民间资料站。按主题阅读校园历史长文，查阅事件和可核对的史料。',active:'home',
     main:`<div class="journal-mast"><div><p class="overline">TONGJI CAMPUS HISTORIES</p><h1>同济野史</h1></div><div class="journal-imprint">同济大学民间资料站<small>${columns.length} 个栏目 / ${features.length} 篇专题 / ${articles.length} 则条目</small>${editionLink('./')}</div></div>
 ${columnStrip('./')}
-<section class="journal-lead"><div><p class="essay-label">本期选读 / ${esc(columns.find(c=>c.id===lead.category).title)}</p><h2><a href="${featureRoute(lead)}">${esc(lead.title)}</a></h2><p class="lead-deck">${esc(lead.deck)}</p><a class="button" href="${featureRoute(lead)}">阅读长文 <b aria-hidden="true">↗</b></a></div><figure><a href="${featureRoute(lead)}">${img('./',image,true)}</a><figcaption><span>${esc(image.caption)}，${image.year} 年摄</span>${credit(image)}</figcaption></figure></section>
+<section class="journal-lead"><div><p class="essay-label">编辑选读 / ${esc(columns.find(c=>c.id===lead.category).title)}</p><h2><a href="${featureRoute(lead)}">${esc(lead.title)}</a></h2><p class="lead-deck">${esc(lead.deck)}</p><a class="button" href="${featureRoute(lead)}">阅读长文 <b aria-hidden="true">↗</b></a></div><figure><a href="${featureRoute(lead)}">${img('./',image,true)}</a><figcaption><span>${esc(image.caption)}，${image.year} 年摄</span>${credit(image)}</figcaption></figure></section>
 ${topicLinks('./')}
 <section class="home-features"><div class="section-head"><h2>各栏选读</h2><a class="text-link" href="lore/">全部专题 →</a></div><div class="home-editions">${columns.map(c=>{const f=features.find(item=>item.category===c.id && item!==lead);return '<div><a class="essay-label" href="'+columnRoute(c)+'">'+esc(c.title)+'</a>'+leadCard('./',f)+'</div>';}).join('')}</div></section>
 <section class="years" id="timeline"><div class="section-head"><div><p class="overline">CHRONOLOGY</p><h2>校史大事记</h2></div></div><ol>${timeline}</ol></section>`});
@@ -73,16 +74,18 @@ function archive(onlyWild) {
 function editionPage(edition) {
   const base='../../';
   const title=edition.entries.length+' 则校园掌故';
-  const sections=columns.map(column=>{
-    const items=edition.entries.filter(a=>columnOf.get(a.slug)===column).sort(byDate);
+  const groups=columns.map(column=>({
+    column, items:edition.entries.filter(a=>columnOf.get(a.slug)===column).sort(byDate)
+  })).filter(group=>group.items.length);
+  const sections=groups.map(({column,items})=>{
     return `<section class="column-archive" id="${esc(column.id)}"><h2>${esc(column.title)} <small>（${items.length}）</small></h2>${eventList(base,items)}</section>`;
   }).join('');
-  const links=columns.map(c=>'<a href="#'+esc(c.id)+'">'+esc(c.title)+'</a>').join(' ');
+  const links=groups.map(({column})=>'<a href="#'+esc(column.id)+'">'+esc(column.title)+'</a>').join(' ');
   const essays=edition.features.map(slug=>features.find(f=>f.slug===slug));
   const reading=essays.length ? '<section class="home-features"><div class="section-head"><h2>本辑专题长文</h2></div><div class="home-editions">'+essays.map(f=>leadCard(base,f)).join('')+'</div></section>' : '';
   const others=editions.filter(e=>e!==edition).map(e=>'<a href="'+base+e.route+'">'+esc(e.date)+' 收录的 '+e.entries.length+' 则校园掌故 →</a>').join(' ');
   const navigation=others ? '<nav class="archive-paths" aria-label="其他各辑">'+others+'</nav>' : '';
-  return shell({base,route:edition.route,title,active:'archive',description:edition.date+' 收录的同济校园掌故，按四个栏目阅读。',main:
+  return shell({base,route:edition.route,title,active:'archive',description:edition.date+' 收录的同济校园掌故，可按本辑栏目查阅。',main:
     `<header class="index-head"><p class="overline"><time datetime="${edition.date}">${edition.date}</time> 收录</p><h1>${esc(title)}</h1><nav aria-label="按栏目阅读" class="archive-paths">${links}</nav></header>${reading}${sections}${navigation}`});
 }
 
