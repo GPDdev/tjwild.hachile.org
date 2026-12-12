@@ -19,14 +19,26 @@ async function inventory(dir) {
 }
 const longPages=['lore/',...columns.map(columnRoute),...features.map(featureRoute)].map(route=>route+'index.html');
 const expected=[...longPages,...editions.map(e=>e.route+'index.html'),'index.html','archive/index.html','wild/index.html','sources/index.html','404.html','CNAME','.nojekyll','robots.txt','sitemap.xml',...publicAssets.map(n=>'assets/'+n),...articles.map(a=>'stories/'+a.slug+'/index.html')];
+const originalFiles = expected.filter(n => n.endsWith('/index.html') || n === 'index.html');
+const editionsToCheck = ['fz', 'en', 'ja', 'ko', 'de', 'fr', 'it'];
+expected.push('terms.html', 'languages/campus.js', 'languages/campus.css');
+for (const code of editionsToCheck) {
+  expected.push(code + '/terms.html', ...originalFiles.map(file => code + '/' + file));
+  if ((await readFile(join(output,code,'index.html'),'utf8')).includes('/languages/'+code+'.js')) expected.push('languages/'+code+'.js');
+}
 assert.deepEqual((await inventory(output)).sort(),expected.sort(),'Unexpected files in the Pages artifact');
 const files=new Set(expected);
 const html=new Map();
 for(const name of expected.filter(n=>n.endsWith('.html'))) html.set(name,await readFile(join(output,name),'utf8'));
 for (const [name,page] of html) {
+  if (!name.endsWith("terms.html") && !editionsToCheck.includes(name.split("/")[0])) {
   const footer = page.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? '';
   const footerText = footer.replace(/<[^>]*>/g,'').replace(/\s+/g,' ');
   assert.ok(footerText.includes('同济大学校史、精神与文化交流群 同舟共济会QQ群1101135584'), name+' is missing the QQ group in its footer');
+  } else {
+    assert.ok(page.includes('id="campus-language"'), name+" lacks a language switch");
+    assert.ok(page.includes('1101135584') || name.endsWith("terms.html"), name+" lacks the group ID");
+  }
   assert.equal((page.match(/<h1[ >]/g)||[]).length,1,name);
   const anchors = [...page.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
   assert.equal(new Set(anchors).size,anchors.length,'Repeated anchor in '+name);

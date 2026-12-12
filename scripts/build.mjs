@@ -143,3 +143,4 @@ export async function build() {
   console.log('Built '+articles.length+' event articles, '+features.length+' essays and '+Object.keys(sources).length+' cited sources.');
 }
 await build();
+await import('../localization/build-locales.mjs');
