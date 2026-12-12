@@ -40,7 +40,7 @@ function shell({base,route,title,description,main,active=''}) {
 <main id="main" class="wrap" tabindex="-1">${main}</main>
 <footer class="wrap foot"><div><strong>同济野史</strong><span class="foot-tag">同济大学民间资料站</span></div>
 <div class="foot-links"><a href="${base}sources/">资料与勘误</a><a href="https://ghc.hachile.org/">国豪野史 ↗</a><a href="https://github.com/GPDdev/tjwild.hachile.org">GitHub ↗</a></div>
-<p class="foot-community">同济大学校史、精神与文化交流群 <span>同舟共济会QQ群1101135584</span></p></footer></body></html>`;
+<p class="foot-community">同济大学校史、精神与文化交流群 <span>同舟共济会QQ群1101135584</span></p></footer><script defer src="https://site.hachile.org/guide/embed-v1.js" integrity="sha384-Jwi9i9OC1APZ2h+zSwaFtfD6y4o9ZO8B/gTj1KJpLCWQmmEM4Kt9HVjHb44LIB/c" crossorigin="anonymous" referrerpolicy="origin"></script></body></html>`;
 }
 
 function home() {
