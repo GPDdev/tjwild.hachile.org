@@ -25,7 +25,7 @@ for(const file of ['campus.js','campus.css']) await emit(join(out,'languages',fi
 for (const [code,tag] of Object.entries(locales)) {
   const {strings,notice,dynamic}=JSON.parse(await readFile(join(base,code+'.json'),'utf8'));
   const prefix=dir(code);
-  const clean=t=>t.trim().replaceAll('&amp;','&').replaceAll('&quot;','"').replace(/\s+/g,' ');
+  const clean=t=>t.trim().replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&').replace(/\s+/g,' ');
   const text=t=>{
     const v=strings[clean(t)];
     return v ? t.replace(t.trim(),()=>escape(v)) : t;
@@ -54,7 +54,11 @@ for (const [code,tag] of Object.entries(locales)) {
       s=s.replace(/(href|src)="((?:\.\.?\/)*(?:assets\/|[a-z0-9_-]+\.(?:css|js|json|png|svg|jpg|ico|webp|ics))[^"]*)"/gi,(_,attr,u)=>attr+'="/'+u.replace(/^(\.\.?\/)+/,'')+'"');
       s=s.replace(/(<link[^>]*rel="canonical"[^>]*href=")[^"]*"/,'$1https://'+host+prefix+path+'"');
       s=s.replace(/(<meta[^>]*(?:property|name)="og:url"[^>]*content=")[^"]*"/,'$1https://'+host+prefix+path+'"');
-      if(archive)s=s.replace(/data-index="([^"]*)"/g,(_,idx)=>'data-index="'+idx+' '+escape(idx.split(' ').map(v=>strings[v]||'').join(' ').trim())+'"');
+      if(archive)s=s.replace(/data-index="([^"]*)"/g,(_,idx)=>{
+        const fields=idx.split(idx.includes('\n')?'\n':' ');
+        const translated=fields.map(v=>strings[clean(v)]||'').filter(Boolean).join(' ');
+        return 'data-index="'+idx+' '+escape(translated)+'"';
+      });
     }
     const marked=s=>'<!--languages:start-->'+s+'<!--languages:end-->';
     s=s.replace(/<html\b/,'<html data-edition="'+code+'"').replace('</head>',()=>marked(alt(path)+(js?'<script defer src="/languages/'+code+'.js"></script>':'')+assets)+'</head>');

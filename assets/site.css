@@ -142,6 +142,11 @@ figcaption { display: flex; justify-content: space-between; gap: 5px 14px; flex-
 .standfirst { font: 20px/1.8 var(--serif); color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 24px; }
 .inline-photo { margin: 20px 0 25px; }
 .inline-photo img { width:100%; height:auto; max-height:430px; object-fit:contain; background:var(--soft); }
+.story-title { text-wrap: balance; }
+.brief-text { font: clamp(18px, 1.5vw, 20px)/1.95 var(--serif); margin: 18px 0; text-wrap: pretty; }
+.brief-text sup { color: var(--red); font: 13px var(--sans); }
+.archive-paths.adjacent { flex-direction: column; gap: 8px; margin-bottom: 24px; align-items: flex-start; }
+.archive-paths a { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
 .prose-section { margin: 25px 0; scroll-margin-top: 20px; }
 .prose-section h2,.refs h2,.evidence h2,.policy h2 { font-size: 24px; line-height:1.5; margin-bottom: 7px; }
 .prose-section p { font: 18px/2 var(--serif); }
@@ -200,7 +205,9 @@ figcaption { display: flex; justify-content: space-between; gap: 5px 14px; flex-
   .list-body h2 { font-size:21px; }
   .index-head { padding:28px 0 17px; }
   .filters { padding:12px; gap:10px; }
-  .filters label { flex:1 1 110px; }
+  .filters label { flex:1 1 110px; min-width: 0; }
+  .filters label:last-of-type { flex-basis: 9rem; }
+  .filters select { padding-inline: 6px; }
   .article-grid { margin-top:20px; }
   .prose-section p { font-size:17px; }
   .policy { gap:24px; }

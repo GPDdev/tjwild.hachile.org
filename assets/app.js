@@ -34,15 +34,25 @@
   const empty = document.querySelector('#empty');
   const reset = document.querySelector('#clear-filters');
   const normalize = term => term.normalize('NFKC').toLocaleLowerCase().trim();
+  const records = cards.map(card => [card, normalize(card.dataset.index)]);
+  const groups = Array.from(document.querySelectorAll('[data-edition-links] a'), link => {
+    const section = document.getElementById(link.hash.slice(1));
+    return { link, section, total: section.querySelector('h2 small') };
+  });
   function apply(updateURL) {
     const terms = normalize(query.value).split(/\s+/).filter(Boolean);
     let shown = 0;
-    for (const card of cards) {
-      const value = normalize(card.dataset.index);
+    for (const [card, value] of records) {
       card.hidden = !(terms.every(t => value.includes(t)) && (!grade.value || card.dataset.grade === grade.value));
       if (!card.hidden) shown++;
     }
-    count.textContent = '共 ' + shown + ' 篇';
+    for (const { link, section, total } of groups) {
+      const matches = section.querySelectorAll('[data-index]:not([hidden])').length;
+      link.hidden = section.hidden = matches === 0;
+      total.textContent = '（' + matches + '）';
+    }
+    const dictionary = window.campusStrings || {};
+    count.textContent = [dictionary['共'] || '共', shown, dictionary['篇'] || '篇'].join(' ');
     empty.hidden = shown !== 0;
     reset.hidden = !query.value && !grade.value;
     if (updateURL) {
@@ -63,6 +73,7 @@
   form.addEventListener('submit', e => { e.preventDefault(); apply(true); });
   reset.addEventListener('click', () => { form.reset(); apply(true); query.focus(); });
   window.addEventListener('popstate', restore);
-  restore();
+  // The language dictionary is another deferred script.
+  document.addEventListener('DOMContentLoaded', restore, { once: true });
   if (location.hash === '#query') query.focus();
 })();

@@ -2,7 +2,9 @@
 
 <div align="center"><img alt="Pages 构建检查" src="https://github.com/GPDdev/tjwild.hachile.org/actions/workflows/pages.yml/badge.svg"> <img alt="Code MIT" src="https://img.shields.io/badge/code-MIT-green"> <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-blue"> <img alt="简体中文" src="https://img.shields.io/badge/language-简体中文-b4533e"></div>
 
-同济大学民间资料站。八个栏目收录 26 篇专题长文，另有 551 则事件条目，其中 545 则为校园野史。全站引用 564 份公开资料。[阅读专题野史](https://tjwild.hachile.org/lore/)
+同济大学民间资料站。八个栏目收录 26 篇专题长文，另有 1551 则事件条目，其中 1545 则为校园野史。全站引用 1566 份公开资料。[阅读专题野史](https://tjwild.hachile.org/lore/)
+
+12 月 27 日新增 [1000 则校园掌故](https://tjwild.hachile.org/editions/2026-12-27/)，引用 1002 份公开资料，原文刊于 2003 至 2026 年。可以从[台风天搬到嘉定的学生](https://tjwild.hachile.org/stories/campus-2005-tai-feng-tian-ban-jia-qing-chen-wu-b6128/)读起，也可以看[国豪书院学生怎样给自己出期末考题](https://tjwild.hachile.org/stories/campus-2026-xi-nan-lou-4002-de-qi-0b87c/)。本辑按报道刊出日期编排，具体经过见正文。874 则标为正史，105 则标为较可信，21 则标为当事人回忆。
 
 12 月 12 日新设「校刊与广播」「校务与学生参与」「学运现场」「赛道与车队」四栏。32 则掌故和 8 篇专题引用 42 份资料，包括学生编辑的报纸、1947 年的连续报道、学生车队手记和德国赛会成绩原表。专题逐段标明讲述者、出处和置信度。[本辑目录与八篇专题](https://tjwild.hachile.org/editions/2026-12-12/)
 
@@ -22,6 +24,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
 打开 `http://127.0.0.1:8000/`。首页、长文、栏目、事件和来源索引均生成独立 HTML。启用 JavaScript 后可作全文筛选、切换亮暗色，或按 Ctrl/⌘ K 搜索。
+
+各辑目录可同时筛选关键词和置信度。例如在[本辑搜索「嘉定 返校」](https://tjwild.hachile.org/editions/2026-12-27/?q=嘉定%20返校)，结果须同时匹配两个词。检索范围包括条目、栏目、发布者与来源标题。筛选条件保存在网址中，可直接分享。页面提供七种其他语言版本，标有机器翻译的页面请对照中文原文和出处阅读。
 
 ## 公开资料
 

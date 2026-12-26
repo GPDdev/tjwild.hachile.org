@@ -13,7 +13,12 @@ const editionByStory = new Map(editions.flatMap(edition => edition.entries.map(a
 const latestReading = latestEdition.entries.length+' 则掌故'+(latestEdition.features.length?'与 '+latestEdition.features.length+' 篇专题':'');
 const editionLink = base => '<a class="text-link" href="'+base+latestEdition.route+'">本辑 '+latestReading+' →</a>';
 const wild = articles.filter(entry => entry.kind === '野史');
-const byDate = (a,b) => (b.year ?? -Infinity) - (a.year ?? -Infinity) || a.title.localeCompare(b.title, 'zh-CN');
+const issueDay = new Map(articles.map(a => {
+  const date = a.date.match(/^\d+年(\d+)月(\d+)日刊出$/);
+  return [a.slug, date ? Number(date[1])*100 + Number(date[2]) : 0];
+}));
+const byDate = (a,b) => (b.year ?? -Infinity) - (a.year ?? -Infinity)
+  || issueDay.get(b.slug) - issueDay.get(a.slug) || a.title.localeCompare(b.title, 'zh-CN');
 const marked = active => active ? ' aria-current="page"' : '';
 const photoUrl = image => 'https://commons.wikimedia.org/wiki/'+encodeURI(image.page);
 
@@ -56,19 +61,33 @@ ${topicLinks('./')}
 <section class="years" id="timeline"><div class="section-head"><div><p class="overline">CHRONOLOGY</p><h2>校史大事记</h2></div></div><ol>${timeline}</ol></section>`});
 }
 
+function searchText(a) {
+  const fields = [a.title, a.place, a.kind, a.confidence, a.date, a.summary, a.evidence, columnOf.get(a.slug).title];
+  for (const section of a.sections) {
+    fields.push(section.heading, section.text);
+    for (const id of section.sources) fields.push(sources[id].publisher, sources[id].title);
+  }
+  // Keep embedded spaces intact for the parallel language search indexes.
+  return [...new Set(fields)].join('\n');
+}
+const noResults='<p id="empty" hidden>没有符合条件的条目。可缩短关键词，或清除筛选。</p>';
+function searchForm(edition = false) {
+  const opts=Object.keys(grades).map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('');
+  const hint=edition?'例如 嘉定 返校':'例如：大排、德累斯顿、1997';
+  return `<form id="filters" class="filters" role="search"><label>${edition?'检索本辑':'检索条目'}<input id="query" name="q" type="search" placeholder="${hint}" autocomplete="off"></label><label>置信度<select name="grade"><option value="">全部置信度</option>${opts}</select></label><button id="clear-filters" type="button" hidden>清除筛选</button></form><noscript><p>全部文章已列出，可用浏览器的页内查找检索标题。</p><style>.filters{display:none}</style></noscript>`;
+}
 function archive(onlyWild) {
   const base='../', route=onlyWild?'wild/':'archive/';
   const items = [...(onlyWild?wild:articles)].sort(byDate);
   const cards = items.map(a=>{
-    const words=[a.title,a.place,a.kind,a.confidence,a.date,a.summary,a.evidence,...a.sections.flatMap(s=>[s.heading,s.text,...s.sources.map(id=>sources[id].publisher)])].join(' ');
+    const words=searchText(a);
     return `<article class="listing" data-grade="${a.confidence}" data-index="${esc(words)}"><div class="list-date">${esc(a.date)}<small>${esc(a.place)}</small></div><div class="list-body"><div class="meta">${a.kind} <span>/</span> ${badge(a.confidence)}</div><h2><a href="${story(base,a.slug)}">${esc(a.title)}</a></h2><p>${esc(a.summary)}</p></div><span class="list-arrow" aria-hidden="true">↗</span></article>`;
   }).join('');
   const longCards=onlyWild?'':features.map(f=>leadCard(base,f,true)).join('');
-  const opts=Object.keys(grades).map(g=>'<option>'+g+'</option>').join('');
   return shell({base,route,title:onlyWild?'野史事件索引':'条目库',description:onlyWild?'同济校园轶事与校友讲述。':'按关键词和置信度检索同济校史与轶事。',active:'archive',
     main:`<section class="index-head"><p class="overline">${onlyWild?'CAMPUS STORIES':'ARCHIVE INDEX'}</p><h1>${onlyWild?'野史事件索引':'条目库'}</h1><p>${onlyWild?'跟着校友、师生和在场记者，读校园里的另一种记忆。':'检索专题长文与单篇事件。关键词可匹配标题、年代和正文。'}</p><div class="archive-paths">${editionLink(base)} <a href="../lore/">按栏目读长文 →</a> <a href="${onlyWild?'../archive/':'../wild/'}">${onlyWild?'查看全部条目':'仅看野史事件'} →</a></div></section>
-<form id="filters" class="filters" role="search"><label>检索条目<input id="query" name="q" type="search" placeholder="例如：大排、德累斯顿、1997" autocomplete="off"></label><label>置信度<select name="grade"><option value="">全部置信度</option>${opts}</select></label><button id="clear-filters" type="button" hidden>清除筛选</button></form><noscript><p>全部文章已列出，可用浏览器的页内查找检索标题。</p><style>.filters{display:none}</style></noscript>
-<div class="result-bar"><p id="result-count" aria-live="polite">共 ${items.length+(onlyWild?0:features.length)} 篇</p><span>${onlyWild?'按年代倒序':'专题在前，事件按年代倒序'}</span></div><section class="list" aria-label="条目列表">${longCards}${cards}</section><p id="empty" hidden>没有符合条件的条目。可缩短关键词，或清除筛选。</p>`});
+${searchForm()}
+<div class="result-bar"><p id="result-count" aria-live="polite">共 ${items.length+(onlyWild?0:features.length)} 篇</p><span>${onlyWild?'按年代倒序':'专题在前，事件按年代倒序'}</span></div><section class="list" aria-label="条目列表">${longCards}${cards}</section>${noResults}`});
 }
 
 function editionPage(edition) {
@@ -78,29 +97,48 @@ function editionPage(edition) {
     column, items:edition.entries.filter(a=>columnOf.get(a.slug)===column).sort(byDate)
   })).filter(group=>group.items.length);
   const sections=groups.map(({column,items})=>{
-    return `<section class="column-archive" id="${esc(column.id)}"><h2>${esc(column.title)} <small>（${items.length}）</small></h2>${eventList(base,items)}</section>`;
+    return `<section class="column-archive" id="${esc(column.id)}"><h2>${esc(column.title)} <small>（${items.length}）</small></h2>${eventList(base,items,searchText)}</section>`;
   }).join('');
   const links=groups.map(({column})=>'<a href="#'+esc(column.id)+'">'+esc(column.title)+'</a>').join(' ');
   const essays=edition.features.map(slug=>features.find(f=>f.slug===slug));
   const reading=essays.length ? '<section class="home-features"><div class="section-head"><h2>本辑专题长文</h2></div><div class="home-editions">'+essays.map(f=>leadCard(base,f)).join('')+'</div></section>' : '';
   const others=editions.filter(e=>e!==edition).map(e=>'<a href="'+base+e.route+'">'+esc(e.date)+' 收录的 '+e.entries.length+' 则校园掌故 →</a>').join(' ');
   const navigation=others ? '<nav class="archive-paths" aria-label="其他各辑">'+others+'</nav>' : '';
+  const publicationNote=edition.entries.every(a=>a.date.endsWith('刊出'))
+    ? '<p>日期为原文刊出日。可以用空格分隔多个关键词。</p>' : '';
   return shell({base,route:edition.route,title,active:'archive',description:edition.date+' 收录的同济校园掌故，可按本辑栏目查阅。',main:
-    `<header class="index-head"><p class="overline"><time datetime="${edition.date}">${edition.date}</time> 收录</p><h1>${esc(title)}</h1><nav aria-label="按栏目阅读" class="archive-paths">${links}</nav></header>${reading}${sections}${navigation}`});
+    `<header class="index-head"><p class="overline"><time datetime="${edition.date}">${edition.date}</time> 收录</p><h1>${esc(title)}</h1>${publicationNote}<nav aria-label="按栏目阅读" class="archive-paths" data-edition-links>${links}</nav></header>${reading}
+${searchForm(true)}
+<div class="result-bar"><p id="result-count" aria-live="polite">共 ${edition.entries.length} 篇</p><span>按栏目阅读</span></div>
+${noResults}${sections}${navigation}`});
 }
 
+// Short records use their opening paragraph as the index excerpt. Keep the
+// citations inline and let readers move through the same column in index order.
+const neighbours = new Map();
+for (const edition of editions) {
+  for (const column of columns) {
+    const items = edition.entries.filter(a => columnOf.get(a.slug) === column).sort(byDate);
+    items.forEach((a, i) => neighbours.set(a.slug, [items[i-1], items[i+1]].filter(Boolean)));
+  }
+}
 function articlePage(a) {
   const base='../../', route='stories/'+a.slug+'/';
   const ids=[...new Set(a.sections.flatMap(s=>s.sources))];
   const image=photos[a.slug];
   const edition=editionByStory.get(a.slug);
   const sourceRefs=ids.map((id,i)=>{const s=sources[id];return `<li id="ref-${i+1}"><a href="${esc(s.url)}">${esc(s.title)} ↗</a><small>${esc(s.publisher)} / ${{en:'英文',de:'德文',zh:'中文'}[s.language]}</small></li>`;}).join('');
+  const brief = a.summary === a.sections[0].text;
+  const introduction = brief ? '' : '<p class="standfirst">'+esc(a.summary)+'</p>';
+  const adjacent = brief ? (neighbours.get(a.slug) || []).map(item =>
+    '<a class="text-link" href="'+story(base,item.slug)+'">'+esc(item.title)+'</a>').join('') : '';
   const sections=a.sections.map((s,i)=>{
     const notes=s.sources.map(id=>{const n=ids.indexOf(id)+1;return '<a aria-label="来源 '+n+'" href="#ref-'+n+'">['+n+']</a>';}).join(' ');
+    if (brief) return '<p class="brief-text" id="part-'+(i+1)+'">'+esc(s.text)+'\u00a0<sup>'+notes+'</sup></p>';
     return `<section class="prose-section" id="part-${i+1}"><h2>${esc(s.heading)}</h2><p>${esc(s.text)} <sup>${notes}</sup></p></section>`;
   }).join('');
   const toc=a.sections.map((s,i)=>'<a href="#part-'+(i+1)+'">'+esc(s.heading)+'</a>').join('');
-  return shell({base,route,title:a.title,description:a.summary,main:`<div class="article-grid"><article><p class="crumb"><a href="../../">首页</a> / <a href="${base}${a.kind==='野史'?'wild/':'archive/'}">${a.kind==='野史'?'野史':'条目库'}</a>${edition?' / <a href="'+base+edition.route+'">本辑目录</a>':''}</p><div class="meta">${esc(a.date)} <span>/</span> ${esc(a.place)} <span>/</span> ${badge(a.confidence)}</div><h1 class="story-title">${esc(a.title)}</h1><p class="standfirst">${esc(a.summary)}</p>${image?`<figure class="inline-photo">${img(base,image)}<figcaption><span>${esc(image.caption)}，${image.year}</span>${credit(image)}</figcaption></figure>`:''}${sections}<section class="evidence" id="evidence"><h2>这条记载有多可靠？</h2><p>${badge(a.confidence)} ${esc(a.evidence)}</p></section><section class="refs" id="sources"><h2>史料出处</h2><ol>${sourceRefs}</ol></section>${backlinks(base,a.slug)}<a class="text-link" href="../../wild/">浏览野史事件 →</a></article><aside><div class="toc"><p class="overline">本文目录</p>${toc}<a href="#evidence">置信度说明</a><a href="#sources">史料出处</a></div></aside></div>`});
+  return shell({base,route,title:a.title,description:a.summary,main:`<div class="article-grid"><article><p class="crumb"><a href="../../">首页</a> / <a href="${base}${a.kind==='野史'?'wild/':'archive/'}">${a.kind==='野史'?'野史':'条目库'}</a>${edition?' / <a href="'+base+edition.route+'">本辑目录</a>':''}</p><div class="meta">${esc(a.date)} <span>/</span> ${esc(a.place)} <span>/</span> ${badge(a.confidence)}</div><h1 class="story-title">${esc(a.title)}</h1>${introduction}${image?`<figure class="inline-photo">${img(base,image)}<figcaption><span>${esc(image.caption)}，${image.year}</span>${credit(image)}</figcaption></figure>`:''}${sections}<section class="evidence" id="evidence"><h2>这条记载有多可靠？</h2><p>${badge(a.confidence)} ${esc(a.evidence)}</p></section><section class="refs" id="sources"><h2>史料出处</h2><ol>${sourceRefs}</ol></section>${backlinks(base,a.slug)}${adjacent ? '<nav class="archive-paths adjacent"><strong>本栏前后篇</strong>'+adjacent+'</nav>' : ''}<a class="text-link" href="../../wild/">浏览野史事件 →</a></article><aside><div class="toc"><p class="overline">本文目录</p>${toc}<a href="#evidence">置信度说明</a><a href="#sources">史料出处</a></div></aside></div>`});
 }
 
 function sourcePage() {

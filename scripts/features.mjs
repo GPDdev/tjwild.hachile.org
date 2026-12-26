@@ -90,8 +90,11 @@ export function columnContents(base,c){
 export function directory(base){
   return '<header class="journal-heading"><h1>专题野史</h1><p>从一则校园传闻、一场争论或一次学生运动读起。点开段末注号，可以对照讲述者的原话和当年的记录。</p></header>'+columnStrip(base)+topicDirectory(base)+columns.map(c=>columnContents(base,c)).join('');
 }
-export function eventList(base, items) {
-  return '<ul>'+items.map(a=>'<li><span>'+esc(a.date)+'</span>'+link(story(base,a.slug),a.title)+'<small>'+esc(a.confidence)+'</small></li>').join('')+'</ul>';
+export function eventList(base, items, searchText) {
+  return '<ul>'+items.map(a=>{
+    const attrs=searchText ? ' data-grade="'+esc(a.confidence)+'" data-index="'+esc(searchText(a))+'"' : '';
+    return '<li'+attrs+'><span>'+esc(a.date)+'</span>'+link(story(base,a.slug),a.title)+'<small>'+esc(a.confidence)+'</small></li>';
+  }).join('')+'</ul>';
 }
 export function columnPage(base,c){
   const list=features.filter(f=>f.category===c.id);

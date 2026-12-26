@@ -62,6 +62,18 @@ assert.equal(new Set(editions.map(e=>e.date)).size,editions.length);
 for (const edition of editions) {
   const page=html.get(edition.route+'index.html');
   const editionSlugs=new Set(edition.entries.map(a=>a.slug));
+  assert.ok(page.includes('data-edition-links') && page.includes('id="filters"'));
+  const searchable=[...page.matchAll(/<li data-grade="([^"]+)" data-index="([^"]+)">/g)];
+  assert.equal(searchable.length, edition.entries.length, 'Every entry needs a searchable row');
+  const counts=new Map();
+  for(const [,grade,index] of searchable) {
+    assert.ok(Object.hasOwn(grades,grade) && index.includes(grade));
+    counts.set(grade,(counts.get(grade)||0)+1);
+  }
+  for(const grade of Object.keys(grades)) {
+    assert.ok(page.includes('<option value="'+grade+'">'));
+    assert.equal(counts.get(grade)||0,edition.entries.filter(a=>a.confidence===grade).length);
+  }
   for (const column of columns) {
     const present=column.events.some(slug=>editionSlugs.has(slug));
     assert.equal(page.includes('href="#'+column.id+'"'),present,'Edition navigation '+edition.date+' '+column.id);
@@ -74,7 +86,14 @@ for (const edition of editions) {
   for (const other of editions.filter(e=>e!==edition)) assert.ok(page.includes('href="../../'+other.route+'"'),'Missing edition '+other.date);
   const listed=[...page.matchAll(/href="\.\.\/\.\.\/stories\/([a-z0-9-]+)\/"/g)].map(m=>m[1]);
   assert.deepEqual(listed.sort(),edition.entries.map(a=>a.slug).sort(),'Edition list must contain exactly its own entries');
-  for (const entry of edition.entries) assert.ok(html.get('stories/'+entry.slug+'/index.html').includes('../../'+edition.route));
+  for (const entry of edition.entries) {
+    const story=html.get('stories/'+entry.slug+'/index.html');
+    assert.ok(story.includes('../../'+edition.route));
+    if (entry.summary===entry.sections[0].text) {
+      assert.ok(!story.includes('class="standfirst"'));
+      for (const section of entry.sections) assert.ok(story.includes(esc(section.text)+'\u00a0<sup>'));
+    }
+  }
 }
 for(const feature of features) {
   const route = featureRoute(feature);
