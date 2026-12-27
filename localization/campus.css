@@ -8,7 +8,5 @@
 .notice-copy h1{font-size:clamp(1.55rem,4vw,2.6rem);line-height:1.22}
 .notice-copy a{color:#144c77;text-underline-offset:4px}
 html[data-edition] :is(h1,h2,h3,h4,p,button,a,label,summary,th,td,option){overflow-wrap:anywhere;hyphens:auto}
-html[data-edition]:not([data-edition="zh"]) :is(.masthead,.mast,.site-header,footer) :is(nav,a,button,.wrap,.header-inner,.navigation,.footer-inner){white-space:normal;flex-wrap:wrap;min-width:0;height:auto;line-height:1.45}
-html[data-edition]:not([data-edition="zh"]) :is(button,select){max-width:100%;white-space:normal;line-height:1.35}
-@media(max-width:650px){.campus-language-bar{font-size:13px;gap:.35rem .65rem;justify-content:space-between}.campus-language-bar small{order:3;flex-basis:100%}html[data-edition]:not([data-edition="zh"]) h1{font-size:clamp(1.6rem,7vw,2.35rem);line-height:1.14;letter-spacing:-.02em}}
+@media(max-width:650px){.campus-language-bar{font-size:13px;gap:.35rem .65rem;justify-content:space-between}.campus-language-bar small{order:3;flex-basis:100%}}
 @media(prefers-color-scheme:dark){.campus-language-bar{color:#e5effa;background:#182632;border-color:#415364}.campus-language-bar select{background:#253947}.notice-page{color:#e5effa;background:#101a23}.notice-copy a{color:#9ed9ff}}

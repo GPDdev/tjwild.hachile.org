@@ -2,6 +2,9 @@ import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { articles } from '../scripts/catalog.mjs';
+import { features, featureRoute } from '../scripts/features.mjs';
+
 const base = dirname(fileURLToPath(import.meta.url));
 const { folder, host, locales, names } = JSON.parse(await readFile(join(base, 'languages.json'), 'utf8'));
 const out = join(base, '..', folder);
@@ -37,6 +40,19 @@ for (const [code,tag] of Object.entries(locales)) {
     (!terms && !['zh','fz'].includes(code)?'<small>'+t('含机器翻译')+' <a id="source-edition" href="/'+path+'">'+t('查看原文')+'</a></small>':'')+
     (terms?'<a href="'+prefix+'" id="notice-return">'+t('返回本站')+'</a>':'<a href="'+prefix+'terms.html">'+t('使用条款与隐私说明')+'</a>')+
     '<select id="campus-language" aria-label="'+t('语言')+'">'+options+'</select></div>';
+  const picker=path=>{
+    const short={zh:'简',fz:'繁',en:'Eng'};
+    const links=Object.entries(short).map(([c,label])=>`<a lang="${locales[c]}" data-lang="${c}" href="${dir(c)}${path}"${c===code?' aria-current="page"':''}>${label}</a>`).join('');
+    return `<div class="language" translate="no">${links}<label>${short[code]?'▾':code.toUpperCase()}<select id="campus-language" aria-label="${t('语言')}">${options}</select></label></div>`;
+  };
+  const credits=path=>`<div class="legal"><a href="${prefix}terms.html">${t('使用条款与隐私说明')}</a>
+    ${!['zh','fz'].includes(code)?`<small>${t('含机器翻译')} <a id="source-edition" href="/${path}">${t('查看原文')}</a></small>`:''}</div>`;
+  // The quick search only fetches titles after the user types.
+  const titles=[...features,...articles].map(item=>[
+    prefix+(item.category?featureRoute(item):'stories/'+item.slug+'/'),
+    strings[clean(item.title)] || item.title,item.title
+  ]);
+  await emit(join(out,prefix,'search.json'),JSON.stringify(titles));
   const assets='<link rel="stylesheet" href="/languages/campus.css"><script defer src="/languages/campus.js"></script>';
   const legal='<!doctype html>\n<html lang="'+tag+'" data-edition="'+code+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+t('使用条款与隐私说明')+' | '+host+'</title>'+alt('terms.html')+assets+'</head><body class="notice-page">'+bar('terms.html',true)+'<main class="notice-copy"><p>'+host+' / 2026-12-13</p><h1>'+t('使用条款与隐私说明')+'</h1>'+notice.map(p=>'<p>'+escape(p)+'</p>').join('\n')+'<p>'+t('联系维护者')+' <a href="mailto:hejiale.ai@outlook.com">GPDdev (hejiale.ai@outlook.com)</a></p></main></body></html>\n';
   await emit(join(out,prefix,'terms.html'),legal);
@@ -62,7 +78,8 @@ for (const [code,tag] of Object.entries(locales)) {
     }
     const marked=s=>'<!--languages:start-->'+s+'<!--languages:end-->';
     s=s.replace(/<html\b/,'<html data-edition="'+code+'"').replace('</head>',()=>marked(alt(path)+(js?'<script defer src="/languages/'+code+'.js"></script>':'')+assets)+'</head>');
-    s=s.replace(/<body\b[^>]*>/,m=>m+marked(bar(path)));
+    s=s.replace('<!--language-picker-->',()=>marked(picker(path)))
+      .replace('<!--language-notice-->',()=>marked(credits(path)));
     await emit(join(out,prefix,path,'index.html'),s);
   }
 }

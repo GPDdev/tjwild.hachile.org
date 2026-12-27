@@ -18,12 +18,48 @@ export const story = (base, id) => base+'stories/'+id+'/';
 export const featureRoute = f => 'lore/'+f.category+'/'+f.slug+'/';
 export const columnRoute = c => 'lore/'+c.id+'/';
 export const featureSources = f => [...new Set(f.sections.flatMap(s=>s.paragraphs.flatMap(p=>p.sources)))];
-const words = f => f.sections.reduce((sum,s)=>sum+s.paragraphs.reduce((count,p)=>count+Array.from(p.text.replace(/\s/g,'')).length,0),0);
-const metric = f => Math.max(1,Math.ceil(words(f)/400))+' 分钟阅读';
+// The same numbering and article metadata appear on every route.
+export const volumes = [
+  'student-action', 'campus-affairs', 'campus-press', 'journeys',
+  'everyday', 'societies', 'workshop', 'student-garage'
+].map(id=>columnIds.get(id));
+export const number = c => String(volumes.indexOf(c)+1).padStart(2,'0');
+export const sizeOf = item => item.sections.reduce((total,s)=>{
+  const body = s.paragraphs ? s.paragraphs.map(p=>p.text).join('') : s.text;
+  return total+Array.from(body.replace(/\s/g,'')).length;
+},0);
+const numeric = n => n.toLocaleString('en-US');
+export const duration = item => `<span>${Math.max(1,Math.ceil(sizeOf(item)/400))} <span>分钟阅读</span></span>`;
+export const lengthLabel = item => `<span>${numeric(sizeOf(item))} <span>字</span></span>`;
+const lastYear = Math.max(...articles.map(a=>a.year ?? 0));
+export function years(item) {
+  if (!item.period) return item.year ? [item.year,item.year] : [];
+  const years = [...item.period.matchAll(/(\d{4})(年代)?/g)];
+  const first = Number(years[0][1]);
+  const end = years.at(-1);
+  return [first, item.period.includes('至今') ? lastYear : Number(end[1])+(end[2]?9:0)];
+}
+export const decades = item => {
+  const [first,last] = years(item);
+  const list=[];
+  for (let y=Math.floor(first/10)*10; y<=last; y+=10) list.push(y+'s');
+  return list;
+};
+export function facets(item) {
+  const column = item.category || columnOf.get(item.slug).id;
+  return `data-column="${column}" data-era="${decades(item).join(' ')}" data-type="${item.category?'essay':item.kind==='野史'?'lore':'history'}"`;
+}
+export const volumeTag = (base,c) => `<a class="tag" href="${base}lore/#${c.id}">#${number(c)} <span>${esc(c.title)}</span></a>`;
+export const crumb = (base,links) => `<p class="crumb"><a href="${base}">总目</a> › ${links.join(' › ')}</p>`;
+export const compactToc = toc => `<details class="compact-toc"><summary>本文目录</summary><div>${toc}</div></details>`;
+export const summaryBox = text => `<div class="standfirst"><strong>提要</strong><p>${esc(text)}</p></div>`;
+export const readingTools = `<div class="size-tools"><button type="button" data-step="-1" aria-label="缩小字号">A−</button><button type="button" data-step="1" aria-label="放大字号">A+</button></div>`;
 const featureLink = (base,f) => base+featureRoute(f);
 const link = (url,label) => '<a href="'+esc(url)+'">'+esc(label)+'</a>';
 
 export function validateFeatures(){
+  assert.deepEqual(new Set(volumes),new Set(columns));
+  assert.equal(volumes.length,columns.length);
   assert.equal(new Set(columns.map(c=>c.id)).size,columns.length);
   assert.equal(columns.flatMap(c=>c.events).length,articles.length,'Assign each event to exactly one column');
   assert.equal(columnOf.size,articles.length);
@@ -60,19 +96,22 @@ export function validateFeatures(){
   }
 }
 
-export function leadCard(base,f, searchable=false) {
-  const searchWords = [f.title,f.deck,f.period,columnIds.get(f.category).title,f.confidence,f.evidence,...(f.topics ?? []),
+export function leadCard(base,f,mode='normal') {
+  const c=columnIds.get(f.category);
+  const searchable = mode==='search';
+  const featured = mode==='pick';
+  const searchWords = [f.title,f.deck,f.period,c.title,f.confidence,f.evidence,...(f.topics ?? []),
     ...f.sections.flatMap(s=>[s.heading,...s.paragraphs.flatMap(p=>[p.text,p.attribution ?? ''])])];
-  const idx=searchable?' class="essay-card listing-feature" data-grade="'+esc(f.confidence)+'" data-index="'+esc(searchWords.join(' '))+'"':' class="essay-card"';
-  return '<article'+idx+'><p class="essay-stats">'+esc(f.period)+' <span>/</span> '+metric(f)+' / '+esc(f.confidence)+'</p><h3>'+link(featureLink(base,f),f.title)+'</h3><p>'+esc(f.deck)+'</p></article>';
-}
-
-export function columnStrip(base){
-  return '<div class="column-strip" aria-label="专题栏目">'+columns.map(c=>'<a href="'+base+columnRoute(c)+'">'+esc(c.title)+' <span aria-hidden="true">↗</span></a>').join('')+'</div>';
+  const idx=searchable?` data-grade="${esc(f.confidence)}" ${facets(f)} data-index="${esc(searchWords.join('\n'))}"`:'';
+  const top=featured?`<span>专题野史</span> / <span>${esc(c.title)}</span>`:
+    `<b>#${number(c)}</b> ${searchable?'<span>'+esc(c.title)+'</span>':duration(f)}`;
+  return `<article class="card"${idx}><div class="card-top">${top}</div>
+    <h3>${link(featureLink(base,f),f.title)}</h3><p>${esc(f.deck)}</p>
+    ${featured?'':`<div class="card-foot">${badge(f.confidence)} ${lengthLabel(f)}</div>`}</article>`;
 }
 
 export function topicLinks(base, names = [...topics.keys()]) {
-  return '<nav class="topic-links" aria-label="按题材阅读">'+names.map(name=>link(base+'lore/#'+topics.get(name),name)).join('')+'</nav>';
+  return '<nav class="tags" aria-label="按题材阅读">'+names.map(name=>link(base+'lore/#'+topics.get(name),name)).join('')+'</nav>';
 }
 
 function topicDirectory(base) {
@@ -85,10 +124,23 @@ function topicDirectory(base) {
 
 export function columnContents(base,c){
   const list=features.filter(f=>f.category===c.id);
-  return '<section class="journal-section" id="'+c.id+'"><header><h2>'+link(base+columnRoute(c),c.title)+'</h2><p>'+esc(c.description)+'</p><a class="text-link" href="'+base+columnRoute(c)+'">'+list.length+' 篇长文 / '+c.events.length+' 则条目 →</a></header><div class="essay-list">'+list.map(f=>leadCard(base,f)).join('')+'</div></section>';
+  return `<section class="volume" id="${c.id}">
+    <div class="section-head"><h2><b>#${number(c)}</b> ${link(base+columnRoute(c),c.title)}</h2>
+      <a href="${base}${columnRoute(c)}#events">${c.events.length} <span>则条目</span> →</a><i></i><small>${list.length} <span>篇</span></small></div>
+    <p>${esc(c.description)}</p><div class="cards">${list.map(f=>leadCard(base,f)).join('')}</div></section>`;
+}
+
+export function disputed(base) {
+  const selected = [...features,...articles].filter(item=>item.confidence==='有争议');
+  return `<details class="caution" id="disputed"><summary><span>⚠</span> 有争议的记载 <small>${selected.length} <span>篇</span></small></summary>
+    <div><p>${esc(grades['有争议'])} <a href="${base}sources/">置信度说明</a></p><ul>
+    ${selected.map(item=>`<li>${link(item.category?featureLink(base,item):story(base,item.slug),item.title)}</li>`).join('')}
+    </ul></div></details>`;
 }
 export function directory(base){
-  return '<header class="journal-heading"><h1>专题野史</h1><p>从一则校园传闻、一场争论或一次学生运动读起。点开段末注号，可以对照讲述者的原话和当年的记录。</p></header>'+columnStrip(base)+topicDirectory(base)+columns.map(c=>columnContents(base,c)).join('');
+  return `<header class="hero"><div class="eyebrow"><b>⚑</b> <span>专题野史</span></div><h1>野史</h1>
+    <p>从一则校园传闻、一场争论或一次学生运动读起。点开段末注号，可以对照讲述者的原话和当年的记录。</p></header>`+
+    volumes.map(c=>columnContents(base,c)).join('')+disputed(base)+topicDirectory(base);
 }
 export function eventList(base, items, searchText) {
   return '<ul>'+items.map(a=>{
@@ -99,7 +151,11 @@ export function eventList(base, items, searchText) {
 export function columnPage(base,c){
   const list=features.filter(f=>f.category===c.id);
   const items=c.events.map(id=>notes.get(id)).sort((a,b)=>(a.year ?? Infinity)-(b.year ?? Infinity) || a.title.localeCompare(b.title,'zh-CN'));
-  return '<p class="journal-crumb">'+link(base+'lore/','专题野史')+' / '+esc(c.title)+'</p><header class="journal-heading"><h1>'+esc(c.title)+'</h1><p>'+esc(c.description)+'</p></header><div class="column-essays">'+list.map(f=>leadCard(base,f)).join('')+'</div><section class="column-archive" id="events"><h2>本栏事件条目</h2>'+eventList(base,items)+'</section>';
+  return `${crumb(base,[link(base+'lore/','专题野史'),esc(c.title)])}
+    <header class="index-head"><h1><b>#${number(c)}</b> ${esc(c.title)}</h1><p>${esc(c.description)}</p>
+    <a href="#events">${items.length} <span>则条目</span> ↓</a></header>
+    <div class="cards">${list.map(f=>leadCard(base,f)).join('')}</div>
+    <section class="column-archive" id="events"><h2>本栏事件条目</h2>${eventList(base,items)}</section>`;
 }
 export function backlinks(base,id){
   const related=features.flatMap(f=>f.sections
@@ -138,11 +194,18 @@ export function featurePage(base,f){
   }).join('');
   const refs=ids.map((id,i)=>{const s=sources[id];return '<li id="ref-'+(i+1)+'">'+link(s.url,s.title)+'<small>'+esc(s.publisher)+' / '+({zh:'中文',de:'德文',en:'英文'})[s.language]+'　'+'返回引文 '+citedAt.get(id).join('、')+'</small></li>';}).join('');
   const related=features.filter(x=>x!==f && (x.category===c.id || x.slug===pairings[f.slug]));
-  return '<p class="journal-crumb">'+link(base+'lore/','专题野史')+' / '+link(base+columnRoute(c),c.title)+'</p>'
-    +'<header class="reading-head"><p class="essay-stats">'+esc(f.period)+' / '+metric(f)+' / '+ids.length+' 份出处 / '+esc(f.confidence)+'</p><h1>'+esc(f.title)+'</h1><p class="standfirst">'+esc(f.deck)+'</p></header>'
-    +(f.topics ? topicLinks(base,f.topics) : '')+'<details class="compact-toc"><summary>本文目录</summary><div>'+toc+'</div></details>'
-    +'<div class="reading-grid"><article>'+sections
-    +'<section class="evidence" id="evidence"><h2>材料怎样互证</h2><p>'+esc(f.evidence)+'</p></section>'
-    +'<section class="refs" id="sources"><h2>原始出处</h2><ol>'+refs+'</ol></section></article><aside><div class="toc"><strong>本文目录</strong>'+toc+'</div></aside></div>'
-    +'<section class="read-next"><h2>接着读</h2><div class="column-essays">'+related.map(next=>leadCard(base,next)).join('')+'</div></section>';
+  const tags = decades(f).map(era=>link(base+'archive/?era='+era,era)).join('');
+  return `<div class="reading-grid"><article>
+    ${crumb(base,[link(base+'lore/','专题野史'),link(base+columnRoute(c),c.title)])}
+    <header class="reading-head"><h1>${esc(f.title)}</h1>
+      <div class="meta">${volumeTag(base,c)} ${badge(f.confidence)} ${lengthLabel(f)} ${duration(f)}
+        <span>${ids.length} <span>份出处</span></span><span>${esc(f.period)}</span></div>
+      <div class="tag-row"><div class="tags eras">${tags}</div>${f.topics?topicLinks(base,f.topics):''}</div>
+    </header>
+    ${summaryBox(f.deck)}${compactToc(toc)}${sections}
+    <section class="evidence" id="evidence"><h2>材料怎样互证</h2><p>${esc(f.evidence)}</p></section>
+    <section class="refs" id="sources"><h2>原始出处</h2><ol>${refs}</ol></section>
+    </article><aside><div class="toc"><strong>本文目录</strong>${toc}</div></aside></div>
+    <section class="read-next"><h2>接着读</h2><div class="cards">${related.map(next=>leadCard(base,next)).join('')}</div></section>
+    ${readingTools}`;
 }

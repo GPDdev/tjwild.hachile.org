@@ -10,6 +10,13 @@
   }
   const menu = document.getElementById('campus-language');
   if (menu) menu.addEventListener('change', () => switchLanguage(menu.value));
+  for(const link of document.querySelectorAll('[data-lang]')) {
+    link.addEventListener('click', event=>{
+      if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      switchLanguage(link.dataset.lang);
+    });
+  }
   const original = document.getElementById('source-edition');
   if (original) original.addEventListener('click', event => {event.preventDefault(); switchLanguage('zh')});
   const back = document.getElementById('notice-return');

@@ -4,6 +4,10 @@
 
 同济大学民间资料站。八个栏目收录 26 篇专题长文，另有 1551 则事件条目，其中 1545 则为校园野史。全站引用 1566 份公开资料。[阅读专题野史](https://tjwild.hachile.org/lore/)
 
+首页从四篇精选开始。你可以在[时间线](https://tjwild.hachile.org/timeline/)看校史大事，在[人物与地标索引](https://tjwild.hachile.org/entities/#li-guohao)找提到李国豪的文章，也可以直接读[学运现场](https://tjwild.hachile.org/lore/#student-action)。[有争议的记载](https://tjwild.hachile.org/lore/#disputed)单独列出，每篇保留证据说明。
+
+[浏览检索](https://tjwild.hachile.org/archive/?era=1940s&column=student-action)支持关键词与栏目、年代、文体、置信度组合筛选。同组勾选多个标签时，符合任意一个即可。不同组的条件须同时满足。事件按条目标注年份归类，部分取自报道刊出日。专题按所跨年代归类，同一篇可列在多个年代。人物和地标的数字按提及该名称的篇目去重。
+
 12 月 27 日新增 [1000 则校园掌故](https://tjwild.hachile.org/editions/2026-12-27/)，引用 1002 份公开资料，原文刊于 2003 至 2026 年。可以从[台风天搬到嘉定的学生](https://tjwild.hachile.org/stories/campus-2005-tai-feng-tian-ban-jia-qing-chen-wu-b6128/)读起，也可以看[国豪书院学生怎样给自己出期末考题](https://tjwild.hachile.org/stories/campus-2026-xi-nan-lou-4002-de-qi-0b87c/)。本辑按报道刊出日期编排，具体经过见正文。874 则标为正史，105 则标为较可信，21 则标为当事人回忆。
 
 12 月 12 日新设「校刊与广播」「校务与学生参与」「学运现场」「赛道与车队」四栏。32 则掌故和 8 篇专题引用 42 份资料，包括学生编辑的报纸、1947 年的连续报道、学生车队手记和德国赛会成绩原表。专题逐段标明讲述者、出处和置信度。[本辑目录与八篇专题](https://tjwild.hachile.org/editions/2026-12-12/)
@@ -23,7 +27,7 @@ npm test
 python -m http.server 8000 --bind 127.0.0.1 --directory _site
 ```
 
-打开 `http://127.0.0.1:8000/`。首页、长文、栏目、事件和来源索引均生成独立 HTML。启用 JavaScript 后可作全文筛选、切换亮暗色，或按 Ctrl/⌘ K 搜索。
+打开 `http://127.0.0.1:8000/`。首页、长文、栏目、事件和来源索引均生成独立 HTML。按 Ctrl/⌘ K 查标题，回车可检索全文。长文目录在宽屏右侧，手机上可在提要下展开。明暗模式与正文字号保存在当前浏览器。页面布局参考[中大野史](https://cuhkwild.com/)。
 
 各辑目录可同时筛选关键词和置信度。例如在[本辑搜索「嘉定 返校」](https://tjwild.hachile.org/editions/2026-12-27/?q=嘉定%20返校)，结果须同时匹配两个词。检索范围包括条目、栏目、发布者与来源标题。筛选条件保存在网址中，可直接分享。页面提供七种其他语言版本，标有机器翻译的页面请对照中文原文和出处阅读。
 
@@ -37,6 +41,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory _site
 | `content/sources.json` | 来源名称、发布者、原文语言和链接 |
 | `scripts/catalog.mjs` | 事件资料验证、重大事件与图片署名 |
 | `scripts/features.mjs` | 栏目和长文的校验、段落注号、引文回跳与关联事件 |
+| `scripts/discovery.mjs` | 首页精选、卷宗、人物和地标索引、时间线与检索标签 |
+| `localization/` | 八种语言的页面、语言切换和按需加载的标题索引 |
 | `scripts/build.mjs` | 生成首页、全部条目、野史目录、来源页和各文章页 |
 | `scripts/check.mjs` | 检查发布文件清单、链接、锚点、引文和可见范围 |
 | `assets/` | 本地样式、交互、“同舟共济会”手写标识、浏览器图标和四张已授权照片 |
@@ -61,7 +67,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory _site
 
 页首使用站点维护者提供的“同舟共济会”手写标识。浏览器图标保留相同的五字题字和配色。[页首原图](assets/tongzhou-gongjihui.jpg) / [浏览器图标](assets/icon.png)
 
-站点代码采用 [MIT](LICENSE)，原创条目文字采用 [CC BY-NC-SA 4.0](content/LICENSE.md)。报道和馆藏原文保留各自权利。前三张校园照片已缩放并转为 WebP。李庄照片采用共享资源提供的 JPEG 预览图。封面按屏幕宽度裁切，四张照片各自沿用原许可。
+站点代码采用 [MIT](LICENSE)，原创条目文字采用 [CC BY-NC-SA 4.0](content/LICENSE.md)。报道和馆藏原文保留各自权利。前三张校园照片已缩放并转为 WebP。李庄照片采用共享资源提供的 JPEG 预览图。四张照片各自沿用原许可。
 
 | 照片及原件 | 作者 | 许可 |
 | --- | --- | --- |

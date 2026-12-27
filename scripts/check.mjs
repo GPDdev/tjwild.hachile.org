@@ -18,18 +18,42 @@ async function inventory(dir) {
   return files;
 }
 const longPages=['lore/',...columns.map(columnRoute),...features.map(featureRoute)].map(route=>route+'index.html');
-const expected=[...longPages,...editions.map(e=>e.route+'index.html'),'index.html','archive/index.html','wild/index.html','sources/index.html','404.html','CNAME','.nojekyll','robots.txt','sitemap.xml',...publicAssets.map(n=>'assets/'+n),...articles.map(a=>'stories/'+a.slug+'/index.html')];
+const expected=[...longPages,...editions.map(e=>e.route+'index.html'),'index.html','archive/index.html','timeline/index.html','entities/index.html','wild/index.html','sources/index.html','404.html','CNAME','.nojekyll','robots.txt','sitemap.xml',...publicAssets.map(n=>'assets/'+n),...articles.map(a=>'stories/'+a.slug+'/index.html')];
 const originalFiles = expected.filter(n => n.endsWith('/index.html') || n === 'index.html');
 const editionsToCheck = ['fz', 'en', 'ja', 'ko', 'de', 'fr', 'it'];
-expected.push('terms.html', 'languages/campus.js', 'languages/campus.css');
+expected.push('search.json','terms.html', 'languages/campus.js', 'languages/campus.css');
 for (const code of editionsToCheck) {
-  expected.push(code + '/terms.html', ...originalFiles.map(file => code + '/' + file));
+  expected.push(code+'/search.json',code + '/terms.html', ...originalFiles.map(file => code + '/' + file));
   if ((await readFile(join(output,code,'index.html'),'utf8')).includes('/languages/'+code+'.js')) expected.push('languages/'+code+'.js');
 }
 assert.deepEqual((await inventory(output)).sort(),expected.sort(),'Unexpected files in the Pages artifact');
 const files=new Set(expected);
+for(const code of ['',...editionsToCheck]) {
+  const prefix=code?code+'/':'';
+  const titles=JSON.parse(await readFile(join(output,prefix,'search.json'),'utf8'));
+  assert.equal(new Set(titles.map(([url])=>url)).size,articles.length+features.length);
+  for (const [url,title] of titles) {
+    assert.ok(url.startsWith('/'+prefix) && files.has(url.slice(1)+'index.html') && title);
+  }
+  const front=await readFile(join(output,prefix+'index.html'),'utf8');
+  assert.equal((front.match(/class="card"/g)||[]).length,4+columns.length+editions.length);
+  assert.ok(front.includes('id="campus-language"') && front.includes('href="./timeline/"'));
+  const archive=await readFile(join(output,prefix+'archive/index.html'),'utf8');
+  assert.equal((archive.match(/data-index="/g)||[]).length,titles.length);
+  for (const group of ['era','column','type','grade']) assert.ok(archive.includes('name="'+group+'"'));
+}
 const html=new Map();
 for(const name of expected.filter(n=>n.endsWith('.html'))) html.set(name,await readFile(join(output,name),'utf8'));
+const anchorsByPage = new Map();
+function anchorsFor(name) {
+  if (!anchorsByPage.has(name)) {
+    const matches = [...html.get(name).matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+    const anchors = new Set(matches);
+    assert.equal(anchors.size,matches.length,'Repeated anchor in '+name);
+    anchorsByPage.set(name,anchors);
+  }
+  return anchorsByPage.get(name);
+}
 for (const [name,page] of html) {
   if (!name.endsWith("terms.html") && !editionsToCheck.includes(name.split("/")[0])) {
   const footer = page.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? '';
@@ -40,15 +64,14 @@ for (const [name,page] of html) {
     assert.ok(page.includes('1101135584') || name.endsWith("terms.html"), name+" lacks the group ID");
   }
   assert.equal((page.match(/<h1[ >]/g)||[]).length,1,name);
-  const anchors = [...page.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
-  assert.equal(new Set(anchors).size,anchors.length,'Repeated anchor in '+name);
+  anchorsFor(name);
   for (const link of page.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const target=link[1].replaceAll('&amp;','&');
     if (/^(https:|mailto:)/.test(target)) continue;
     const url=new URL(target,'https://archive.test/'+name);
     const p=url.pathname.slice(1)+(url.pathname.endsWith('/')?'index.html':'');
     assert.ok(files.has(p),name+' -> '+p);
-    if(url.hash) assert.ok(html.get(p)?.includes('id="'+url.hash.slice(1)+'"'),name+' -> '+p+url.hash);
+    if(url.hash) assert.ok(anchorsFor(p).has(url.hash.slice(1)),name+' -> '+p+url.hash);
   }
 }
 for(const a of articles) {
